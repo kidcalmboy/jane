@@ -1,89 +1,47 @@
-# infra-engineering-lab
+# Infrastructure & Security Engineering Lab
 
-SM, IT 인프라, DB 시스템 관리 직무를 준비하며 학습한 내용을 실습 중심으로 기록하는 저장소입니다.
+> 보안·인프라 솔루션 엔지니어를 목표로, 기술 원리와 재현 가능한 실습·장애 분석을 축적하는 개인 포트폴리오입니다.
 
-Linux, Network, Database, Cloud, Monitoring, Troubleshooting, Automation을 공부하면서 사용한 명령어와 설정, 문제 해결 과정, 프로젝트 결과를 정리합니다.
+**Focus:** Linux · Network · Database · Security · Automation  
+**Environment:** Windows / VirtualBox / Ubuntu Server (기존 개인 실습 환경)
 
-## 학습 목표
+## Selected work | 대표 사례
 
-- 운영체제와 네트워크의 기본 원리를 이해하고 직접 검증합니다.
-- 서버와 데이터베이스를 구축·운영하며 관리 역량을 기릅니다.
-- 장애의 증상, 원인, 해결 과정과 재발 방지 방법을 기록합니다.
-- 반복 작업을 스크립트와 도구로 자동화합니다.
-- 작은 실습을 실제 운영 환경을 가정한 프로젝트로 발전시킵니다.
+| 사례 | 핵심 검증 | 근거 |
+| --- | --- | --- |
+| [systemd 서비스 자동 복구](10-troubleshooting/INC-001-systemd-restart/README.md) | SIGKILL로 실패 재현 → systemd 재시작 → 새 PID 및 반복 로그 확인 | 기존 실습 문서에 기록된 결과; 독립 이해도 평가 미완료 |
+| [Ubuntu VM 및 SSH 구성](01-linux/day-00-ubuntu-server-virtualbox-network-ssh.md) | NAT·포트 포워딩·SSH 구성 및 접속 학습 | 기존 실습 기록; 현재 재검증하지 않음 |
 
-## 현재 구조
+개인 격리 실습이며 실제 고객사 운영 경험이 아닙니다. 문서에 있는 기존 관측 기록은 보존하되, 새로 수행하지 않은 실험이나 숙련도를 완료로 표현하지 않습니다.
 
-```text
-infra-engineering-lab/
-├── README.md
-├── 01-linux/
-│   └── README.md
-├── 10-troubleshooting/
-│   └── README.md
-└── 11-projects/
-    └── README.md
-```
+## Technical library | 분야별 기술 기록
 
-| 경로 | 기록 내용 |
-| --- | --- |
-| `01-linux/` | Linux 기본 개념, 명령어, 권한, 프로세스, 서비스, 디스크, 로그, SSH 실습 |
-| `10-troubleshooting/` | 장애 증상, 점검 과정, 원인, 해결, 검증, 재발 방지 기록 |
-| `11-projects/` | 여러 학습 주제를 결합한 구축·운영 프로젝트 |
+| 분야 | 문서 | 현재 공개 자료 |
+| --- | --- | --- |
+| CS·인프라 기초 | [00-foundations](00-foundations/) | 준비 중 |
+| Linux | [01-linux](01-linux/) | 기존 기술 노트·실습 |
+| Network | [02-network](02-network/) | 준비 중 |
+| Database | [03-database](03-database/) | 준비 중 |
+| Web Infrastructure | [04-web-infrastructure](04-web-infrastructure/) | 준비 중 |
+| Containers | [05-container](05-container/) | 준비 중 |
+| Monitoring | [06-monitoring](06-monitoring/) | 준비 중 |
+| Cloud | [07-cloud](07-cloud/) | 준비 중 |
+| Automation | [08-automation](08-automation/) | 준비 중 |
+| Security | [09-security](09-security/) | 준비 중 |
+| Troubleshooting / RCA | [10-troubleshooting](10-troubleshooting/) | 기존 실습 기반 사례 1건 |
+| Projects | [11-projects](11-projects/) | 완성 프로젝트 미등록 |
 
-## 기록 원칙
+## How to read this repository
 
-단순한 개념 요약보다 직접 실행하고 확인한 내용을 중심으로 작성합니다.
+- **기술 노트:** 정의 → 작동 원리 → 예제 → 실무 적용 → 스스로 설명한 내용.
+- **실습:** 환경 → 재현 절차 → 실제 출력 → 해석 → 정상/실패 검증 → 원상 복구.
+- **RCA:** 증상과 영향 → 가설 → 증거 → 원인 → 조치 → 복구 검증 → 재발 방지.
+- **프로젝트:** 요구사항 → 구성도 → 설치·운영 → 테스트 → 한계 및 개선.
 
-1. 학습 또는 실습 목표
-2. 환경과 사전 조건
-3. 사용한 명령어와 설정
-4. 실행 결과와 검증 방법
-5. 문제, 원인, 해결 과정
-6. 배운 점과 다음 과제
+[기록·검증 원칙](docs/README.md) · [기술 노트 양식](docs/templates/technical-note.md) · [실습 양식](docs/templates/lab.md) · [RCA 양식](docs/templates/rca.md) · [프로젝트 양식](docs/templates/project.md)
 
-민감한 정보는 저장하지 않습니다. 비밀번호, API 키, 실제 IP 주소 등은 예시 값이나 환경 변수로 대체합니다.
+## Documentation policy
 
-## 기록 방법
-- 공부 시작 시: git pull
+Notion은 개인 계획서로 사용하고, 이 저장소에는 실제로 학습한 기술 지식과 증빙만 정리합니다. 최초 진단 점수·미수행 계획·단순 일일 진도·TOEIC는 포함하지 않습니다. 새로운 문서는 설명 및 직접 풀이/실습 확인 후 추가합니다. 기존 자료는 현재 숙련도와 별도로 보존합니다. 비밀번호·토큰·개인정보·고객 데이터는 저장하지 않습니다.
 
-git pull origin main
-
-- 공부 종료 시: git add → git commit → git push
-
-git add .
-git commit -m "docs: add Linux permission practice"
-git push origin main
-
-
-## 향후 확장 계획
-
-학습 진도에 따라 필요한 영역만 단계적으로 추가합니다.
-
-```text
-infra-engineering-lab/
-├── 01-linux/
-├── 02-network/
-├── 03-database/
-├── 04-web-infrastructure/
-├── 05-container/
-├── 06-monitoring/
-├── 07-cloud/
-├── 08-automation/
-├── 09-security/
-├── 10-troubleshooting/
-└── 11-projects/
-```
-
-- **Network**: TCP/IP, 서브넷, 라우팅, DNS, HTTP/HTTPS, 패킷 분석
-- **Database**: MySQL·Oracle 구조, 권한, 인덱스, 트랜잭션, 백업과 복구, 모니터링
-- **Web Infrastructure**: Nginx, 리버스 프록시, TLS, 서비스 운영
-- **Container**: Docker와 Docker Compose 기반 실행 환경
-- **Monitoring**: 시스템·DB 지표, 로그, Prometheus, Grafana
-- **Cloud**: AWS IAM, VPC, EC2, S3, RDS, CloudWatch
-- **Automation**: Bash, Python, Ansible을 이용한 반복 작업 자동화
-- **Security**: Linux, SSH, 방화벽, 데이터베이스 보안 설정
-
-## 진행 방식
-
-학습 기록 → 실습 기록 → 장애 대응 기록 → 작은 프로젝트 → 통합 인프라 프로젝트 순서로 발전시킵니다.
+TOEIC는 별도 저장소에서 관리합니다.

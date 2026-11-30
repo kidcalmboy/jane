@@ -1,22 +1,13 @@
-# Troubleshooting
+# Troubleshooting & Root Cause Analysis
 
-시스템과 서비스 운영 중 발생한 문제를 장애 대응 기록으로 정리합니다.
+개인 실습 환경에서 재현하고 검증한 장애 대응을 기록합니다.
 
-## 권장 기록 형식
+| ID | 사례 | 검증 상태 |
+| --- | --- | --- |
+| INC-001 | [systemd 서비스 비정상 종료 및 자동 복구](INC-001-systemd-restart/) | 기존 기록에서 로그·PID 확인; 독립 이해도 평가 미완료 |
 
-```text
-INC-001-issue-name/
-└── README.md
-```
+기존 [systemd 장애 분석 가이드](../01-linux/day-06-06-systemd-service-failure-troubleshooting.md)는 재현 절차 참고용이며 각각의 예시 오류를 실제 해결 사례로 집계하지 않습니다.
 
-각 기록에는 다음 내용을 포함합니다.
+새 사례는 실제 증거가 있을 때만 등록합니다. [RCA 작성 양식](../docs/templates/rca.md)
 
-1. 장애 개요와 영향 범위
-2. 증상과 발생 조건
-3. 점검 항목과 사용한 명령어
-4. 원인 분석
-5. 해결 과정
-6. 정상화 검증
-7. 재발 방지와 배운 점
-
-재현 가능한 실습 장애는 환경 구성과 재현 절차도 함께 남깁니다.
+[← 포트폴리오 홈](../README.md)
