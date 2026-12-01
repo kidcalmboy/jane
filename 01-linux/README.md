@@ -1,11 +1,10 @@
 # Linux & System Engineering
 
-> Ubuntu Server 기반 Linux 운영 기술 자료. 기존 문서의 내용과 경로를 보존하며 주제별로 탐색할 수 있게 정리했습니다.
+> Ubuntu Server 기반 Linux 운영 기술 자료. 기술 주제별 문서 색인입니다.
 
 ## 대표 실습
 
-- [서버 상태 점검과 systemd 장애 복구](1일차-리눅스-서버-상태-점검과-systemd-서비스-장애-복구.md) — 기존 실제 로그·PID를 포함한 기록 (독립 이해도 평가 미완료).
-- [RCA 사례 요약](../10-troubleshooting/INC-001-systemd-restart/README.md)
+- [systemd 서비스 장애 복구 사례](../10-troubleshooting/INC-001-systemd-restart/README.md) — 실습 보고서 및 증거 링크.
 
 ## 주제별 기술 문서
 
@@ -18,7 +17,7 @@
 | 프로세스 | [PID·시그널](day-05-01-process-pid-ps-pgrep-top-signals-kill.md), [Job control](day-05-02-job-control-jobs-fg-bg-nohup.md) |
 | 서비스·로그 | [systemd](day-06-01-systemd-service-systemctl-status-cgroup.md), [journalctl](day-06-02-journalctl-system-logs-filtering.md), [Unit](day-06-03-unit-files-execstart-dependencies-enable-daemon-reload.md), [Override](day-06-04-unit-override-systemctl-cat-show.md), [서비스 생명주기](day-06-05-custom-service-lifecycle-journal-enable.md), [장애 분석 가이드](day-06-06-systemd-service-failure-troubleshooting.md) |
 | 패키지 | [apt·dpkg](day-07-01-package-apt-dpkg-repository-basics.md), [저장소·update](day-07-02-apt-repository-structure-and-update-flow.md), [설치·삭제](day-07-03-package-install-remove-purge-dpkg-status.md), [upgrade·hold](day-07-04-package-upgrade-version-hold.md), [의존성·lock](day-07-05-package-troubleshooting-broken-dependency-lock.md) |
-| 레퍼런스 | [명령어 및 옵션](reference-linux-commands-options.md), [기존 상세 학습 색인](learning-index.md) |
+| 레퍼런스 | [명령어 및 옵션](reference-linux-commands-options.md), [운영 점검 가이드](learning-index.md) |
 
 위 문서들은 기존 기록이며 모두 독립적으로 재검증되었다는 의미는 아닙니다. 새 학습은 주제 중심으로 정리하고 실제 결과와 예시를 구분합니다.
 
