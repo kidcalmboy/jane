@@ -26,7 +26,7 @@
 | Containers | [05-container](05-container/) | 준비 중 |
 | Monitoring | [06-monitoring](06-monitoring/) | 준비 중 |
 | Cloud | [07-cloud](07-cloud/) | 준비 중 |
-| Automation | [08-automation](08-automation/) | [Python 출력·문자열 포매팅](08-automation/python/01-output-formatting.md) |
+| Automation | [08-automation](08-automation/) | [Python 출력·문자열 포매팅](08-automation/python/01-output-formatting.md) · [Python 입력·자료형 변환](08-automation/python/02-input-type-conversion.md) |
 | Security | [09-security](09-security/) | 준비 중 |
 | Troubleshooting / RCA | [10-troubleshooting](10-troubleshooting/) | 기존 실습 기반 사례 1건 |
 | Projects | [11-projects](11-projects/) | 완성 프로젝트 미등록 |
