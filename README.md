@@ -17,7 +17,7 @@
 | 컨테이너 | [05-container](05-container/) | 자료 추가 예정 |
 | 모니터링 | [06-monitoring](06-monitoring/) | 자료 추가 예정 |
 | 클라우드 | [07-cloud](07-cloud/) | 자료 추가 예정 |
-| 자동화 | [08-automation](08-automation/) | [Python 기초: 출력·입력·연산자](08-automation/python/) |
+| 자동화 | [08-automation](08-automation/) | [Python 기초 학습 저장소](https://github.com/kidcalmboy/python) |
 | 보안 | [09-security](09-security/) | 자료 추가 예정 |
 
 ## 실습 및 프로젝트
