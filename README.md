@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | CS·인프라 기초 | [00-foundations](00-foundations/) | 자료 추가 예정 |
 | Linux·시스템 운영 | [01-linux](01-linux/) | 환경 구축, CLI, 권한, 프로세스, systemd, 패키지 |
-| 네트워크 | [02-network](02-network/) | 프로토콜, OSI, TCP/IP 계층 |
+| 네트워크 | [02-network](02-network/) | 프로토콜, OSI, TCP/IP 계층, IPv4, 서브넷, 라우팅, Ethernet |
 | 데이터베이스 | [03-database](03-database/) | 자료 추가 예정 |
 | 웹 인프라 | [04-web-infrastructure](04-web-infrastructure/) | 자료 추가 예정 |
 | 컨테이너 | [05-container](05-container/) | 자료 추가 예정 |
