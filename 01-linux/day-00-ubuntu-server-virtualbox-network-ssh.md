@@ -18,19 +18,19 @@
 
 ## 📚 목차
 
-1. OS, Kernel, Linux, Ubuntu
-2. 가상화와 VM
-3. VM 자원
-4. 네트워크의 IP와 Port
-5. NAT와 Port Forwarding
-6. SSH
-7. 주요 명령어와 옵션
-8. 실제 실습
-9. 헷갈리기 쉬운 부분
-10. Troubleshooting
-11. 실무 포인트
-12. 핵심 정리
-13. 복습 문제
+1. [OS, Kernel, Linux, Ubuntu](#section-1)
+2. [가상화와 VM](#section-2)
+3. [VM 자원](#section-3)
+4. [네트워크의 IP와 Port](#section-4)
+5. [NAT와 Port Forwarding](#section-5)
+6. [SSH](#section-6)
+7. [주요 명령어와 옵션](#section-7)
+8. [실제 실습](#section-8)
+9. [헷갈리기 쉬운 부분](#section-9)
+10. [Troubleshooting](#section-10)
+11. [실무 포인트](#section-11)
+12. [핵심 정리](#section-12)
+13. [복습 문제](#section-13)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -47,6 +47,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. OS, Kernel, Linux, Ubuntu
 
 ### 운영체제(OS)란?
@@ -81,6 +82,7 @@ Linux Kernel
 
 ---
 
+<a name="section-2"></a>
 ## 2. 가상화와 VM
 
 ### Host와 Guest
@@ -110,6 +112,7 @@ VM은 Guest OS와 별도 Kernel을 실행한다. 일반적인 Container는 Host 
 
 ---
 
+<a name="section-3"></a>
 ## 3. VM 자원
 
 VM에 CPU, RAM, Disk를 할당한다는 것은 물리 자원의 일부를 Guest가 사용할 수 있게 하는 것이다.
@@ -125,6 +128,7 @@ VM에 CPU, RAM, Disk를 할당한다는 것은 물리 자원의 일부를 Guest�
 
 ---
 
+<a name="section-4"></a>
 ## 4. IP Address와 Port
 
 ### IP Address
@@ -154,6 +158,7 @@ Port       → 그 Host의 어느 Service인가?
 
 ---
 
+<a name="section-5"></a>
 ## 5. NAT와 Port Forwarding
 
 ### NAT
@@ -186,6 +191,7 @@ IPv4 Loopback 주소다. 현재 Host 자기 자신을 가리킨다. Host IP를 `
 
 ---
 
+<a name="section-6"></a>
 ## 6. SSH
 
 ### SSH란?
@@ -208,6 +214,7 @@ SSH Client
 
 ---
 
+<a name="section-7"></a>
 ## 7. 주요 명령어와 옵션
 
 ### `ip addr`
@@ -257,6 +264,7 @@ start ≠ enable
 
 ---
 
+<a name="section-8"></a>
 ## 8. 🧪 실제 실습
 
 ```bash
@@ -286,6 +294,7 @@ ssh -p 2222 linuxuser@127.0.0.1
 
 ---
 
+<a name="section-9"></a>
 ## 9. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ VM을 만들었다고 Guest OS가 자동으로 설치된 것은 아니다. VM은 가상 하드웨어이고 ISO는 OS 설치 미디어다.
@@ -296,6 +305,7 @@ ssh -p 2222 linuxuser@127.0.0.1
 
 ---
 
+<a name="section-10"></a>
 ## 10. 🔧 Troubleshooting
 
 ### 증상: SSH 접속 실패
@@ -330,6 +340,7 @@ ssh -p 2222 linuxuser@127.0.0.1
 
 ---
 
+<a name="section-11"></a>
 ## 11. 💼 실무 포인트
 
 VirtualBox 실습은 Cloud VM과 구조적으로 연결된다. 실제 업무에서도 VM의 CPU/RAM/Disk/NIC, IP, Port, Firewall/Security Group, SSH Service, 인증을 단계적으로 확인한다.
@@ -350,6 +361,7 @@ Client
 
 ---
 
+<a name="section-12"></a>
 ## 12. ✅ 핵심 정리
 
 - Ubuntu는 Linux Kernel을 사용하는 Linux 배포판이다.
@@ -363,6 +375,7 @@ Client
 
 ---
 
+<a name="section-13"></a>
 ## 13. 🧠 복습 문제
 
 1. Kernel과 Linux Distribution의 차이는 무엇인가?

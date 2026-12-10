@@ -17,20 +17,20 @@
 
 ## 📚 목차
 
-1. Shell과 명령어 구조
-2. Linux 파일시스템과 경로
-3. 파일과 디렉터리 생성·조작
-4. 파일 내용 확인
-5. 표준 입출력
-6. Redirection과 Pipe
-7. 주요 시스템 디렉터리
-8. 주요 명령어와 옵션
-9. 실제 실습
-10. 헷갈리기 쉬운 부분
-11. Troubleshooting
-12. 실무 포인트
-13. 핵심 정리
-14. 복습 문제
+1. [Shell과 명령어 구조](#section-1)
+2. [Linux 파일시스템과 경로](#section-2)
+3. [파일과 디렉터리 생성·조작](#section-3)
+4. [파일 내용 확인](#section-4)
+5. [표준 입출력](#section-5)
+6. [Redirection과 Pipe](#section-6)
+7. [주요 시스템 디렉터리](#section-7)
+8. [주요 명령어와 옵션](#section-8)
+9. [실제 실습](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [Troubleshooting](#section-11)
+12. [실무 포인트](#section-12)
+13. [핵심 정리](#section-13)
+14. [복습 문제](#section-14)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -51,6 +51,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Shell과 명령어 구조
 
 ### Shell이란?
@@ -103,6 +104,7 @@ ls   → command
 
 ---
 
+<a name="section-2"></a>
 ## 2. Linux 파일시스템과 경로
 
 Linux의 파일시스템은 최상위 `/`에서 시작하는 하나의 트리 구조로 보인다.
@@ -173,6 +175,7 @@ touch test.txt
 
 ---
 
+<a name="section-3"></a>
 ## 3. 파일과 디렉터리 생성·조작
 
 ### `mkdir` — Make Directory
@@ -237,6 +240,7 @@ pwd
 
 ---
 
+<a name="section-4"></a>
 ## 4. 파일 내용 확인
 
 ### `cat` — Concatenate
@@ -299,6 +303,7 @@ history
 
 ---
 
+<a name="section-5"></a>
 ## 5. Standard Input / Output / Error
 
 Linux 명령어는 기본적으로 세 개의 표준 스트림과 연결된다.
@@ -325,6 +330,7 @@ FD(File Descriptor)는 Process가 열린 파일이나 입출력 스트림을 식
 
 ---
 
+<a name="section-6"></a>
 ## 6. Redirection과 Pipe
 
 ### `>` — stdout 덮어쓰기
@@ -381,6 +387,7 @@ tail stdin
 
 ---
 
+<a name="section-7"></a>
 ## 7. 주요 시스템 디렉터리
 
 | 경로 | 핵심 역할 | 운영 관점 |
@@ -410,6 +417,7 @@ Unix/Linux는 많은 장치를 파일과 비슷한 인터페이스로 다룬다.
 
 ---
 
+<a name="section-8"></a>
 ## 8. 주요 명령어와 옵션
 
 ### `ls`
@@ -447,6 +455,7 @@ ls -ld /tmp
 
 ---
 
+<a name="section-9"></a>
 ## 9. 🧪 실제 실습
 
 ```bash
@@ -481,6 +490,7 @@ less server.log
 
 ---
 
+<a name="section-10"></a>
 ## 10. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ 파일 이름 확장자가 파일 종류를 결정하지 않는다. `mkdir a.txt`는 디렉터리다.
@@ -493,6 +503,7 @@ less server.log
 
 ---
 
+<a name="section-11"></a>
 ## 11. 🔧 Troubleshooting
 
 ### 증상: 파일이 예상 위치에 없음
@@ -542,6 +553,7 @@ cat/less로 현재 내용 확인
 
 ---
 
+<a name="section-12"></a>
 ## 12. 💼 실무 포인트
 
 파일 작업은 다음 습관으로 연결한다.
@@ -560,6 +572,7 @@ whoami / hostname
 
 ---
 
+<a name="section-13"></a>
 ## 13. ✅ 핵심 정리
 
 - Shell은 명령을 해석하고 Program 실행을 요청한다.
@@ -573,6 +586,7 @@ whoami / hostname
 
 ---
 
+<a name="section-14"></a>
 ## 14. 🧠 복습 문제
 
 1. Command, Option, Argument의 차이를 예시로 설명해보라.

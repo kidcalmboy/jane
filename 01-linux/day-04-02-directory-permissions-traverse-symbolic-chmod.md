@@ -15,19 +15,19 @@
 
 ## 📚 목차
 
-1. Directory란 무엇인가
-2. Directory Entry
-3. 디렉터리 `rwx`
-4. 경로 탐색과 `x`
-5. 파일 삭제와 부모 Directory
-6. 문자 방식 `chmod`
-7. 숫자/문자 방식 비교
-8. 실제 실습
-9. 헷갈리기 쉬운 부분
-10. Troubleshooting
-11. 실무 포인트
-12. 핵심 정리
-13. 복습 문제
+1. [Directory란 무엇인가](#section-1)
+2. [Directory Entry](#section-2)
+3. [디렉터리 `rwx`](#section-3)
+4. [경로 탐색과 `x`](#section-4)
+5. [파일 삭제와 부모 Directory](#section-5)
+6. [문자 방식 `chmod`](#section-6)
+7. [숫자/문자 방식 비교](#section-7)
+8. [실제 실습](#section-8)
+9. [헷갈리기 쉬운 부분](#section-9)
+10. [Troubleshooting](#section-10)
+11. [실무 포인트](#section-11)
+12. [핵심 정리](#section-12)
+13. [복습 문제](#section-13)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -42,6 +42,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Directory란 무엇인가
 
 Directory는 단순한 “파일 상자”가 아니다. 파일 이름과 실제 파일 객체(inode)를 연결하는 **Directory Entry 목록을 관리하는 특별한 파일 타입**으로 이해할 수 있다.
@@ -60,6 +61,7 @@ Directory는 내부적으로 `a.txt`, `b.txt` 같은 이름과 해당 객체를 
 
 ---
 
+<a name="section-2"></a>
 ## 2. Directory Entry
 
 쉽게 말하면 Directory 안의 이름 항목이다.
@@ -89,6 +91,7 @@ rm team/a.txt
 
 ---
 
+<a name="section-3"></a>
 ## 3. 디렉터리의 `r`, `w`, `x`
 
 | 권한 | 파일에서 | 디렉터리에서 |
@@ -131,6 +134,7 @@ cat directory/file.txt
 
 ---
 
+<a name="section-4"></a>
 ## 4. 경로 탐색과 `x`
 
 예:
@@ -163,6 +167,7 @@ cat directory/file.txt
 
 ---
 
+<a name="section-5"></a>
 ## 5. 파일 삭제와 부모 Directory
 
 초심자가 가장 많이 헷갈리는 부분이다.
@@ -188,6 +193,7 @@ cat directory/file.txt
 
 ---
 
+<a name="section-6"></a>
 ## 6. 문자 방식 `chmod`
 
 기본 구조:
@@ -243,6 +249,7 @@ Group permission을 정확히 `r-x`로 만든다. 기존 Group write가 있었�
 
 ---
 
+<a name="section-7"></a>
 ## 7. 숫자 방식과 문자 방식 비교
 
 ### 숫자 방식
@@ -274,6 +281,7 @@ chmod g-w shared
 
 ---
 
+<a name="section-8"></a>
 ## 8. 🧪 실제 실습
 
 ```bash
@@ -303,6 +311,7 @@ chmod o-r file.txt
 
 ---
 
+<a name="section-9"></a>
 ## 9. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ Directory의 `x`는 프로그램 실행 권한이 아니라 traverse/search 의미가 핵심이다.
@@ -315,6 +324,7 @@ chmod o-r file.txt
 
 ---
 
+<a name="section-10"></a>
 ## 10. 🔧 Troubleshooting
 
 ### 증상
@@ -366,6 +376,7 @@ pwd
 
 ---
 
+<a name="section-11"></a>
 ## 11. 💼 실무 포인트
 
 경로 Permission 문제는 최종 파일만 보지 않는다.
@@ -389,6 +400,7 @@ namei -l /var/www/app/config.conf
 
 ---
 
+<a name="section-12"></a>
 ## 12. ✅ 핵심 정리
 
 - Directory는 이름→파일 객체 연결 정보를 가진다.
@@ -400,6 +412,7 @@ namei -l /var/www/app/config.conf
 
 ---
 
+<a name="section-13"></a>
 ## 13. 🧠 복습 문제
 
 1. Directory Entry란 무엇인가?

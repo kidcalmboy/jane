@@ -18,20 +18,20 @@
 
 ## 📚 목차
 
-1. 특수 Permission이 필요한 이유
-2. 숫자 표현 구조
-3. Real/Effective UID
-4. SetUID
-5. SetGID
-6. Sticky Bit
-7. `s/S/t/T`
-8. `sudo`
-9. 실제 실습
-10. 헷갈리기 쉬운 부분
-11. Troubleshooting
-12. 실무 포인트
-13. 핵심 정리
-14. 복습 문제
+1. [특수 Permission이 필요한 이유](#section-1)
+2. [숫자 표현 구조](#section-2)
+3. [Real/Effective UID](#section-3)
+4. [SetUID](#section-4)
+5. [SetGID](#section-5)
+6. [Sticky Bit](#section-6)
+7. [`s/S/t/T`](#section-7)
+8. [`sudo`](#section-8)
+9. [실제 실습](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [Troubleshooting](#section-11)
+12. [실무 포인트](#section-12)
+13. [핵심 정리](#section-13)
+14. [복습 문제](#section-14)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -49,6 +49,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. 특수 Permission이 필요한 이유
 
 기본 `rwx`만으로 해결하기 어려운 세 가지 대표 문제가 있다.
@@ -63,6 +64,7 @@
 
 ---
 
+<a name="section-2"></a>
 ## 2. 숫자 표현 구조
 
 기본 mode `755` 앞에 특수 bit 한 자리를 추가할 수 있다.
@@ -93,6 +95,7 @@ Sticky    = 1
 
 ---
 
+<a name="section-3"></a>
 ## 3. Real UID와 Effective UID
 
 ### Real UID
@@ -123,6 +126,7 @@ Effective UID = 파일 Owner(root)
 
 ---
 
+<a name="section-4"></a>
 ## 4. SetUID
 
 ### 한 줄 정의
@@ -171,6 +175,7 @@ SetUID root 프로그램의 취약점은 privilege escalation로 이어질 수 �
 
 ---
 
+<a name="section-5"></a>
 ## 5. SetGID
 
 ### 실행 파일
@@ -207,6 +212,7 @@ new.txt Group → ops
 
 ---
 
+<a name="section-6"></a>
 ## 6. Sticky Bit
 
 ### 한 줄 정의
@@ -237,6 +243,7 @@ Sticky Bit가 있으면 일반적으로 파일 Owner, Directory Owner, privilege
 
 ---
 
+<a name="section-7"></a>
 ## 7. `s`, `S`, `t`, `T`
 
 ### 소문자 `s`
@@ -270,6 +277,7 @@ Sticky Bit는 있지만 Others execute가 없음.
 
 ---
 
+<a name="section-8"></a>
 ## 8. `sudo`
 
 ### `sudo`와 SetUID 차이
@@ -305,6 +313,7 @@ sudo -l
 
 ---
 
+<a name="section-9"></a>
 ## 9. 🧪 실제 실습 — `/tmp/team-share`
 
 목표:
@@ -374,6 +383,7 @@ chgrp testuser /tmp/team-share
 
 ---
 
+<a name="section-10"></a>
 ## 10. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ `4`, `2`, `1`은 여기서 특수 bit 앞자리 값이다. 기본 `r=4,w=2,x=1`과 위치/의미를 구분한다.
@@ -388,6 +398,7 @@ chgrp testuser /tmp/team-share
 
 ---
 
+<a name="section-11"></a>
 ## 11. 🔧 Troubleshooting
 
 ### 증상
@@ -423,6 +434,7 @@ sudo chmod g+s /srv/share
 
 ---
 
+<a name="section-12"></a>
 ## 12. 💼 실무 포인트
 
 공유 Directory 설계는 다음을 함께 본다.
@@ -442,6 +454,7 @@ SetUID root 파일은 보안 점검 대상이다. 필요 없는 SetUID binary가
 
 ---
 
+<a name="section-13"></a>
 ## 13. ✅ 핵심 정리
 
 - 특수 bit는 SetUID=4, SetGID=2, Sticky=1이다.
@@ -453,6 +466,7 @@ SetUID root 파일은 보안 점검 대상이다. 필요 없는 SetUID binary가
 
 ---
 
+<a name="section-14"></a>
 ## 14. 🧠 복습 문제
 
 1. `4755`, `2750`, `1777`을 각각 해석해보라.

@@ -16,19 +16,19 @@
 
 ## 📚 목차
 
-1. `sed`란 무엇인가
-2. Stream Editor와 처리 흐름
-3. 치환 문법
-4. Address
-5. 주요 옵션/명령
-6. `-i`와 원본 수정
-7. `diff`
-8. 실제 실습
-9. 헷갈리기 쉬운 부분
-10. Troubleshooting
-11. 실무 포인트
-12. 핵심 정리
-13. 복습 문제
+1. [`sed`란 무엇인가](#section-1)
+2. [Stream Editor와 처리 흐름](#section-2)
+3. [치환 문법](#section-3)
+4. [Address](#section-4)
+5. [주요 옵션/명령](#section-5)
+6. [`-i`와 원본 수정](#section-6)
+7. [`diff`](#section-7)
+8. [실제 실습](#section-8)
+9. [헷갈리기 쉬운 부분](#section-9)
+10. [Troubleshooting](#section-10)
+11. [실무 포인트](#section-11)
+12. [핵심 정리](#section-12)
+13. [복습 문제](#section-13)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -44,6 +44,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. `sed`란 무엇인가
 
 `sed`는 **Stream Editor**다. 파일을 GUI Editor처럼 열어 커서를 이동하는 방식이 아니라, 입력되는 텍스트 stream에 규칙을 적용하여 결과를 출력한다.
@@ -62,6 +63,7 @@
 
 ---
 
+<a name="section-2"></a>
 ## 2. Stream Editor와 Pattern Space
 
 `sed`는 입력을 한 줄씩 읽어 내부 작업 공간인 **Pattern Space**에 넣고 명령을 적용한다. 기본적으로 명령 처리가 끝나면 Pattern Space 내용을 stdout으로 출력하고 다음 줄로 넘어간다.
@@ -86,6 +88,7 @@
 
 ---
 
+<a name="section-3"></a>
 ## 3. 치환 문법
 
 기본:
@@ -127,6 +130,7 @@ s/a/b/g  → 한 줄의 모든 a
 
 ---
 
+<a name="section-4"></a>
 ## 4. Address
 
 `sed`는 어떤 줄에 명령을 적용할지 Address를 지정할 수 있다.
@@ -165,6 +169,7 @@ sed -n '/ERROR/p' file
 
 ---
 
+<a name="section-5"></a>
 ## 5. 주요 옵션과 명령
 
 ### `-n` — 자동 출력 억제
@@ -203,6 +208,7 @@ sed -i 's/dev/prod/' file
 
 ---
 
+<a name="section-6"></a>
 ## 6. `-i`와 원본 수정
 
 ### Preview
@@ -237,6 +243,7 @@ cat/grep로 현재 값 확인
 
 ---
 
+<a name="section-7"></a>
 ## 7. `diff`
 
 ### 한 줄 정의
@@ -282,6 +289,7 @@ diff -u before.conf after.conf
 
 ---
 
+<a name="section-8"></a>
 ## 8. 🧪 실제 실습
 
 초기 파일:
@@ -327,6 +335,7 @@ diff -u service.conf.bak service.conf
 
 ---
 
+<a name="section-9"></a>
 ## 9. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ `sed`가 exit code 0으로 끝나도 원하는 문자열이 실제로 치환됐다는 뜻은 아니다. 검색 Pattern이 없으면 아무 변경 없이 정상 종료할 수 있다.
@@ -339,6 +348,7 @@ diff -u service.conf.bak service.conf
 
 ---
 
+<a name="section-10"></a>
 ## 10. 🔧 Troubleshooting
 
 ### 증상
@@ -383,6 +393,7 @@ grep '^mode=' service.conf
 
 ---
 
+<a name="section-11"></a>
 ## 11. 💼 실무 포인트
 
 설정 변경의 일반적인 운영 흐름:
@@ -404,6 +415,7 @@ grep '^mode=' service.conf
 
 ---
 
+<a name="section-12"></a>
 ## 12. ✅ 핵심 정리
 
 - `sed`는 Stream Editor다.
@@ -416,6 +428,7 @@ grep '^mode=' service.conf
 
 ---
 
+<a name="section-13"></a>
 ## 13. 🧠 복습 문제
 
 1. Stream Editor란 무엇인가?

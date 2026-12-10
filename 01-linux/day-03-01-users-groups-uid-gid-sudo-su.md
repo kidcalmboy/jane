@@ -16,20 +16,20 @@
 
 ## 📚 목차
 
-1. Linux의 사용자 Identity
-2. UID와 GID
-3. Primary/Supplementary Group
-4. 계정 정보 파일
-5. NSS와 `getent`
-6. 사용자/그룹 관리 명령어
-7. `sudo`
-8. `su`와 login shell
-9. 실제 실습
-10. 헷갈리기 쉬운 부분
-11. Troubleshooting
-12. 실무 포인트
-13. 핵심 정리
-14. 복습 문제
+1. [Linux의 사용자 Identity](#section-1)
+2. [UID와 GID](#section-2)
+3. [Primary/Supplementary Group](#section-3)
+4. [계정 정보 파일](#section-4)
+5. [NSS와 `getent`](#section-5)
+6. [사용자/그룹 관리 명령어](#section-6)
+7. [`sudo`](#section-7)
+8. [`su`와 login shell](#section-8)
+9. [실제 실습](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [Troubleshooting](#section-11)
+12. [실무 포인트](#section-12)
+13. [핵심 정리](#section-13)
+14. [복습 문제](#section-14)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -50,6 +50,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Linux의 사용자 Identity
 
 Linux는 Multi-user OS다. 여러 사용자와 서비스 계정이 동시에 Process를 실행하므로 **누가 어떤 자원에 접근할 수 있는지** 구분해야 한다.
@@ -70,6 +71,7 @@ testuser  ↔ UID 1001
 
 ---
 
+<a name="section-2"></a>
 ## 2. UID와 GID
 
 ### UID — User ID
@@ -106,6 +108,7 @@ groups=...    → 사용자가 속한 전체 그룹
 
 ---
 
+<a name="section-3"></a>
 ## 3. Primary Group과 Supplementary Group
 
 ### Primary Group
@@ -137,6 +140,7 @@ sudo usermod -aG ops testuser
 
 ---
 
+<a name="section-4"></a>
 ## 4. 계정 정보 파일
 
 ### `/etc/passwd`
@@ -171,6 +175,7 @@ groupname:x:GID:member1,member2
 
 ---
 
+<a name="section-5"></a>
 ## 5. NSS와 `getent`
 
 ### NSS란?
@@ -197,6 +202,7 @@ getent passwd testuser
 
 ---
 
+<a name="section-6"></a>
 ## 6. 사용자/그룹 관리 명령어
 
 ### `adduser`
@@ -240,6 +246,7 @@ sudo groupadd ops
 
 ---
 
+<a name="section-7"></a>
 ## 7. `sudo`
 
 ### 한 줄 정의
@@ -284,6 +291,7 @@ Ubuntu에서는 `sudo` Group이 관리자 권한과 연결되는 기본 구성�
 
 ---
 
+<a name="section-8"></a>
 ## 8. `su`와 login shell
 
 ### `su testuser`
@@ -312,6 +320,7 @@ echo $HOME
 
 ---
 
+<a name="section-9"></a>
 ## 9. 🧪 실제 실습
 
 ```bash
@@ -344,6 +353,7 @@ exit
 
 ---
 
+<a name="section-10"></a>
 ## 10. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ User와 Group은 이름이 같아도 다른 객체다. `testuser` 사용자와 `testuser` 그룹은 별개다.
@@ -356,6 +366,7 @@ exit
 
 ---
 
+<a name="section-11"></a>
 ## 11. 🔧 Troubleshooting
 
 ### 증상: 그룹에 추가했는데 현재 Shell에서 권한이 안 생김
@@ -387,6 +398,7 @@ id testuser
 
 ---
 
+<a name="section-12"></a>
 ## 12. 💼 실무 포인트
 
 권한 문제 분석 흐름:
@@ -404,6 +416,7 @@ Session freshness   → 재로그인 여부 확인
 
 ---
 
+<a name="section-13"></a>
 ## 13. ✅ 핵심 정리
 
 - Linux는 사용자/그룹을 내부적으로 UID/GID로 식별한다.
@@ -416,6 +429,7 @@ Session freshness   → 재로그인 여부 확인
 
 ---
 
+<a name="section-14"></a>
 ## 14. 🧠 복습 문제
 
 1. Username과 UID의 차이는?

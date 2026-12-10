@@ -16,20 +16,20 @@
 
 ## 📚 목차
 
-1. Ownership이란
-2. UID/GID와 파일 Metadata
-3. `chown`
-4. `chgrp`
-5. Primary/Supplementary Group
-6. 새 파일의 Group
-7. NSS와 `getent`
-8. 명령어 비교
-9. 실제 실습
-10. 헷갈리기 쉬운 부분
-11. Troubleshooting
-12. 실무 포인트
-13. 핵심 정리
-14. 복습 문제
+1. [Ownership이란](#section-1)
+2. [UID/GID와 파일 Metadata](#section-2)
+3. [`chown`](#section-3)
+4. [`chgrp`](#section-4)
+5. [Primary/Supplementary Group](#section-5)
+6. [새 파일의 Group](#section-6)
+7. [NSS와 `getent`](#section-7)
+8. [명령어 비교](#section-8)
+9. [실제 실습](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [Troubleshooting](#section-11)
+12. [실무 포인트](#section-12)
+13. [핵심 정리](#section-13)
+14. [복습 문제](#section-14)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -47,6 +47,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Ownership이란
 
 Linux 파일/Directory에는 Owner UID와 Group GID가 저장된다.
@@ -77,6 +78,7 @@ Others bits = ---
 
 ---
 
+<a name="section-2"></a>
 ## 2. UID/GID와 파일 Metadata
 
 파일에는 Username/Group name 자체보다 UID/GID 숫자가 핵심 metadata로 저장된다.
@@ -97,6 +99,7 @@ GID 1002 → ops
 
 ---
 
+<a name="section-3"></a>
 ## 3. `chown`
 
 `chown`은 **change owner**다.
@@ -134,6 +137,7 @@ Ownership을 자유롭게 넘길 수 있으면 quota, permission, security model
 
 ---
 
+<a name="section-4"></a>
 ## 4. `chgrp`
 
 `chgrp`는 **change group**이다.
@@ -154,6 +158,7 @@ chgrp → Group ownership
 
 ---
 
+<a name="section-5"></a>
 ## 5. Primary / Supplementary Group
 
 사용자는 여러 Group에 속할 수 있다.
@@ -199,6 +204,7 @@ Group testuser
 
 ---
 
+<a name="section-6"></a>
 ## 6. 새 파일의 Group은 어떻게 정해지나?
 
 일반적으로 사용자가 새 파일을 만들면 자신의 effective GID/Primary Group이 기본 Group ownership에 영향을 준다.
@@ -231,6 +237,7 @@ SetGID Directory → 부모 Directory Group 상속
 
 ---
 
+<a name="section-7"></a>
 ## 7. NSS와 `getent`
 
 ### `getent`
@@ -267,6 +274,7 @@ testuser:x:1001:
 
 ---
 
+<a name="section-8"></a>
 ## 8. `id`, `groups`, `getent` 비교
 
 | 명령어 | 질문 |
@@ -280,6 +288,7 @@ testuser:x:1001:
 
 ---
 
+<a name="section-9"></a>
 ## 9. 🧪 실제 실습 — `secret.conf`
 
 초기:
@@ -345,6 +354,7 @@ chmod → 그 Group에 어떤 Permission인가
 
 ---
 
+<a name="section-10"></a>
 ## 10. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ User `testuser`와 Group `testuser`는 이름만 같을 수 있는 별개 객체다.
@@ -357,6 +367,7 @@ chmod → 그 Group에 어떤 Permission인가
 
 ---
 
+<a name="section-11"></a>
 ## 11. 🔧 Troubleshooting
 
 ### 증상
@@ -395,6 +406,7 @@ chmod 640 secret.conf
 
 ---
 
+<a name="section-12"></a>
 ## 12. 💼 실무 포인트
 
 Permission 장애는 다음 네 축을 같이 본다.
@@ -412,6 +424,7 @@ Path?      → ls -ld parent dirs
 
 ---
 
+<a name="section-13"></a>
 ## 13. ✅ 핵심 정리
 
 - 파일 Ownership은 UID/GID 기반이다.
@@ -423,6 +436,7 @@ Path?      → ls -ld parent dirs
 
 ---
 
+<a name="section-14"></a>
 ## 14. 🧠 복습 문제
 
 1. Ownership과 Permission의 차이는?

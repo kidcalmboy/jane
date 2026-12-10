@@ -17,20 +17,20 @@
 
 ## 📚 목차
 
-1. 파일 검색과 내용 검색의 차이
-2. Pattern과 Wildcard
-3. `find`
-4. `grep`
-5. `wc`
-6. `sort`, `uniq`, `cut`
-7. `awk`
-8. Pipeline 사고법
-9. 실제 실습
-10. 헷갈리기 쉬운 부분
-11. Troubleshooting
-12. 실무 포인트
-13. 핵심 정리
-14. 복습 문제
+1. [파일 검색과 내용 검색의 차이](#section-1)
+2. [Pattern과 Wildcard](#section-2)
+3. [`find`](#section-3)
+4. [`grep`](#section-4)
+5. [`wc`](#section-5)
+6. [`sort`, `uniq`, `cut`](#section-6)
+7. [`awk`](#section-7)
+8. [Pipeline 사고법](#section-8)
+9. [실제 실습](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [Troubleshooting](#section-11)
+12. [실무 포인트](#section-12)
+13. [핵심 정리](#section-13)
+14. [복습 문제](#section-14)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -49,6 +49,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. 파일 검색과 내용 검색의 차이
 
 ### `find`
@@ -88,6 +89,7 @@ grep → 텍스트 내용 검색
 
 ---
 
+<a name="section-2"></a>
 ## 2. Pattern, Wildcard, Regular Expression
 
 초심자가 자주 혼동하는 부분이다.
@@ -118,6 +120,7 @@ grep '^ERROR' file
 
 ---
 
+<a name="section-3"></a>
 ## 3. `find`
 
 ### 기본 구조
@@ -155,6 +158,7 @@ find /var/log -type f -name "*.log"
 
 ---
 
+<a name="section-4"></a>
 ## 4. `grep`
 
 `grep`은 보통 **Global Regular Expression Print**로 설명한다. 입력에서 패턴에 일치하는 줄을 출력한다.
@@ -199,6 +203,7 @@ grep -R "PermitRootLogin" /etc/ssh
 
 ---
 
+<a name="section-5"></a>
 ## 5. `wc`
 
 `wc`는 **Word Count**다. 기본적으로 line, word, byte 등의 통계를 출력한다.
@@ -229,6 +234,7 @@ wc -l → 입력된 줄 수 계산
 
 ---
 
+<a name="section-6"></a>
 ## 6. `sort`, `uniq`, `cut`
 
 ### `sort`
@@ -301,6 +307,7 @@ alice:web:200
 
 ---
 
+<a name="section-7"></a>
 ## 7. `awk`
 
 ### Record와 Field
@@ -349,6 +356,7 @@ awk → 조건 비교, 계산, 복잡한 필드 처리 필요
 
 ---
 
+<a name="section-8"></a>
 ## 8. Pipeline 사고법
 
 다음 명령을 통째로 외우지 않는다.
@@ -371,6 +379,7 @@ grep "ERROR" problem03.log | cut -d ':' -f 1 | sort | uniq -c | sort -nr
 
 ---
 
+<a name="section-9"></a>
 ## 9. 🧪 실제 실습
 
 ```bash
@@ -392,6 +401,7 @@ awk '$4 >= 400 && $5 >= 100 {print $1, $3, $4, $5}' access.log
 
 ---
 
+<a name="section-10"></a>
 ## 10. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ `find`는 내용 검색 도구가 아니다. 파일 이름/경로/속성 검색에 사용한다.
@@ -404,6 +414,7 @@ awk '$4 >= 400 && $5 >= 100 {print $1, $3, $4, $5}' access.log
 
 ---
 
+<a name="section-11"></a>
 ## 11. 🔧 Troubleshooting
 
 ### 증상
@@ -438,6 +449,7 @@ Pipeline을 한 단계씩 끊어 결과를 확인한다.
 
 ---
 
+<a name="section-12"></a>
 ## 12. 💼 실무 포인트
 
 로그 분석은 다음 질문으로 접근한다.
@@ -454,6 +466,7 @@ Pipeline을 한 단계씩 끊어 결과를 확인한다.
 
 ---
 
+<a name="section-13"></a>
 ## 13. ✅ 핵심 정리
 
 - `find`는 파일시스템 객체, `grep`은 텍스트 줄을 검색한다.
@@ -466,6 +479,7 @@ Pipeline을 한 단계씩 끊어 결과를 확인한다.
 
 ---
 
+<a name="section-14"></a>
 ## 14. 🧠 복습 문제
 
 1. `find`와 `grep`의 검색 대상 차이는?

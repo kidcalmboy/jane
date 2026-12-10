@@ -14,19 +14,19 @@
 
 ## 📚 목차
 
-1. Standard Stream
-2. File Descriptor
-3. Pipe
-4. Filter와 Unix 도구 철학
-5. Record와 Field
-6. 텍스트 처리 단계
-7. 주요 명령어 역할
-8. Pipeline 해석법
-9. 실무 관점
-10. 헷갈리기 쉬운 부분
-11. Troubleshooting
-12. 핵심 정리
-13. 복습 문제
+1. [Standard Stream](#section-1)
+2. [File Descriptor](#section-2)
+3. [Pipe](#section-3)
+4. [Filter와 Unix 도구 철학](#section-4)
+5. [Record와 Field](#section-5)
+6. [텍스트 처리 단계](#section-6)
+7. [주요 명령어 역할](#section-7)
+8. [Pipeline 해석법](#section-8)
+9. [실무 관점](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [Troubleshooting](#section-11)
+12. [핵심 정리](#section-12)
+13. [복습 문제](#section-13)
 
 ## ⚡ 빠른 복습
 
@@ -46,6 +46,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Standard Stream
 
 Linux Process는 보통 실행될 때 세 개의 기본 입출력 통로를 가진다.
@@ -68,6 +69,7 @@ cat server.log
 
 ---
 
+<a name="section-2"></a>
 ## 2. File Descriptor
 
 ### 한 줄 정의
@@ -113,6 +115,7 @@ command > app.log 2>&1
 
 ---
 
+<a name="section-3"></a>
 ## 3. Pipe `|`
 
 ### 한 줄 정의
@@ -150,6 +153,7 @@ grep Process
 
 ---
 
+<a name="section-4"></a>
 ## 4. Filter와 Unix 도구 철학
 
 Linux의 많은 CLI 도구는 하나의 작업을 작게 잘 수행하고, Pipe로 서로 조합할 수 있도록 만들어져 있다.
@@ -174,6 +178,7 @@ grep "ERROR" app.log | cut -d ':' -f 1 | sort | uniq -c | sort -nr
 
 ---
 
+<a name="section-5"></a>
 ## 5. Record와 Field
 
 텍스트 처리에서 자주 쓰는 개념이다.
@@ -204,6 +209,7 @@ $5 = 120
 
 ---
 
+<a name="section-6"></a>
 ## 6. 텍스트 처리 단계
 
 실무 로그 분석은 보통 다음 단계로 생각하면 된다.
@@ -232,6 +238,7 @@ sort -nr  → 숫자 기준 큰 값부터 정렬
 
 ---
 
+<a name="section-7"></a>
 ## 7. 주요 명령어 역할
 
 ### `grep`
@@ -256,6 +263,7 @@ Field 기반 조건, 출력, 계산, 집계에 적합한 텍스트 처리 언어
 
 ---
 
+<a name="section-8"></a>
 ## 8. Pipeline 해석법
 
 긴 Pipeline을 처음부터 통째로 외우지 않는다.
@@ -278,6 +286,7 @@ grep "ERROR" problem03.log | cut -d ':' -f 1 | sort
 
 ---
 
+<a name="section-9"></a>
 ## 9. 💼 실무 관점
 
 장애 분석에서는 명령어보다 **질문을 데이터 처리 단계로 번역하는 능력**이 중요하다.
@@ -302,6 +311,7 @@ ERROR 줄만 필요
 
 ---
 
+<a name="section-10"></a>
 ## 10. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ Pipe는 파일을 저장하지 않는다. Process 간 stream을 연결한다.
@@ -314,6 +324,7 @@ ERROR 줄만 필요
 
 ---
 
+<a name="section-11"></a>
 ## 11. 🔧 Troubleshooting
 
 ### 증상
@@ -347,6 +358,7 @@ grep "ERROR" file | cut -d ':' -f 1
 
 ---
 
+<a name="section-12"></a>
 ## 12. ✅ 핵심 정리
 
 - stdin=FD 0, stdout=FD 1, stderr=FD 2다.
@@ -358,6 +370,7 @@ grep "ERROR" file | cut -d ':' -f 1
 
 ---
 
+<a name="section-13"></a>
 ## 13. 🧠 복습 문제
 
 1. stdin/stdout/stderr와 FD 번호를 연결해보라.

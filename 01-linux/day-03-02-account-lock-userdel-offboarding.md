@@ -16,18 +16,18 @@
 
 ## 📚 목차
 
-1. 계정과 인증
-2. Password Lock
-3. `passwd` 주요 옵션
-4. 상태 값
-5. `userdel`
-6. UID/GID 잔여 파일
-7. 실제 실습
-8. 헷갈리기 쉬운 부분
-9. Troubleshooting
-10. 실무 포인트
-11. 핵심 정리
-12. 복습 문제
+1. [계정과 인증](#section-1)
+2. [Password Lock](#section-2)
+3. [`passwd` 주요 옵션](#section-3)
+4. [상태 값](#section-4)
+5. [`userdel`](#section-5)
+6. [UID/GID 잔여 파일](#section-6)
+7. [실제 실습](#section-7)
+8. [헷갈리기 쉬운 부분](#section-8)
+9. [Troubleshooting](#section-9)
+10. [실무 포인트](#section-10)
+11. [핵심 정리](#section-11)
+12. [복습 문제](#section-12)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -44,6 +44,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. 계정과 인증은 같은 개념이 아니다
 
 ### Account
@@ -68,6 +69,7 @@ PAM 연동
 
 ---
 
+<a name="section-2"></a>
 ## 2. Password Lock이란?
 
 `passwd -l`은 주로 `/etc/shadow`의 password hash field를 잠긴 형태로 변경하여 password 기반 인증을 막는다.
@@ -91,6 +93,7 @@ SSH public key 같은 다른 인증 방식이 허용되어 있다면 추가 확�
 
 ---
 
+<a name="section-3"></a>
 ## 3. `passwd` 주요 옵션
 
 ### `-l` — lock
@@ -126,6 +129,7 @@ Password 상태와 aging 정보를 요약해서 보여준다.
 
 ---
 
+<a name="section-4"></a>
 ## 4. `passwd -S` 상태 값
 
 대표적으로:
@@ -148,6 +152,7 @@ tempuser L 2026-09-03 0 99999 7 -1
 
 ---
 
+<a name="section-5"></a>
 ## 5. `userdel`
 
 ### `userdel user`
@@ -174,6 +179,7 @@ sudo userdel -r tempuser
 
 ---
 
+<a name="section-6"></a>
 ## 6. 계정 삭제 후 숫자 UID/GID가 남는 이유
 
 Linux 파일 inode metadata에는 보통 Username 문자열이 아니라 **UID/GID 숫자**가 저장된다.
@@ -216,6 +222,7 @@ find / -uid 1001 2>/dev/null
 
 ---
 
+<a name="section-7"></a>
 ## 7. 🧪 실제 실습
 
 계정 생성:
@@ -259,6 +266,7 @@ ls -ld /home/tempuser
 
 ---
 
+<a name="section-8"></a>
 ## 8. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ `passwd -l`은 모든 인증 방식을 완전히 차단하는 명령으로 단정하면 안 된다.
@@ -271,6 +279,7 @@ ls -ld /home/tempuser
 
 ---
 
+<a name="section-9"></a>
 ## 9. 🔧 Troubleshooting
 
 ### 증상
@@ -313,6 +322,7 @@ Authentication 경로
 
 ---
 
+<a name="section-10"></a>
 ## 10. 💼 실무 포인트
 
 안전한 퇴사자/사용 종료 계정 절차 예:
@@ -334,6 +344,7 @@ Authentication 경로
 
 ---
 
+<a name="section-11"></a>
 ## 11. ✅ 핵심 정리
 
 - Account와 Authentication은 같은 개념이 아니다.
@@ -346,6 +357,7 @@ Authentication 경로
 
 ---
 
+<a name="section-12"></a>
 ## 12. 🧠 복습 문제
 
 1. Account와 Authentication의 차이는?

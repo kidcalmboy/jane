@@ -16,19 +16,19 @@
 
 ## 📚 목차
 
-1. Permission이 필요한 이유
-2. Owner / Group / Others
-3. `rwx` 의미
-4. 왜 `r=4`, `w=2`, `x=1`인가
-5. 숫자 권한 계산
-6. `ls -l` 출력 해석
-7. `chmod`
-8. 실제 실습
-9. 헷갈리기 쉬운 부분
-10. Troubleshooting
-11. 실무 포인트
-12. 핵심 정리
-13. 복습 문제
+1. [Permission이 필요한 이유](#section-1)
+2. [Owner / Group / Others](#section-2)
+3. [`rwx` 의미](#section-3)
+4. [왜 `r=4`, `w=2`, `x=1`인가](#section-4)
+5. [숫자 권한 계산](#section-5)
+6. [`ls -l` 출력 해석](#section-6)
+7. [`chmod`](#section-7)
+8. [실제 실습](#section-8)
+9. [헷갈리기 쉬운 부분](#section-9)
+10. [Troubleshooting](#section-10)
+11. [실무 포인트](#section-11)
+12. [핵심 정리](#section-12)
+13. [복습 문제](#section-13)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -43,6 +43,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Permission이 필요한 이유
 
 Linux는 Multi-user OS다. 여러 사용자와 서비스 Process가 같은 시스템의 파일을 공유하므로 누가 읽고, 수정하고, 실행할 수 있는지 통제해야 한다.
@@ -59,6 +60,7 @@ Kernel은 현재 Process의 credential(UID/GID 등)과 파일 metadata를 비교
 
 ---
 
+<a name="section-2"></a>
 ## 2. Owner / Group / Others
 
 기본 Permission은 세 범주로 나뉜다.
@@ -95,6 +97,7 @@ Owner Group Others
 
 ---
 
+<a name="section-3"></a>
 ## 3. `r`, `w`, `x`
 
 파일 기준:
@@ -115,6 +118,7 @@ r-x → 읽기 O, 쓰기 X, 실행 O
 
 ---
 
+<a name="section-4"></a>
 ## 4. 왜 `r=4`, `w=2`, `x=1`인가?
 
 이 부분이 숫자 Permission을 이해하는 핵심이다.
@@ -158,6 +162,7 @@ x = 001₂ = 1
 
 ---
 
+<a name="section-5"></a>
 ## 5. 숫자 권한 계산
 
 숫자 3자리는 순서대로:
@@ -198,6 +203,7 @@ Owner | Group | Others
 
 ---
 
+<a name="section-6"></a>
 ## 6. `ls -l` 출력 해석
 
 ```bash
@@ -252,6 +258,7 @@ ls -ld /tmp
 
 ---
 
+<a name="section-7"></a>
 ## 7. `chmod`
 
 ### 한 줄 정의
@@ -283,6 +290,7 @@ chown → Ownership 변경
 
 ---
 
+<a name="section-8"></a>
 ## 8. 🧪 실제 실습
 
 ```bash
@@ -320,6 +328,7 @@ ls -l permission-test.txt
 
 ---
 
+<a name="section-9"></a>
 ## 9. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ `r=4`, `w=2`, `x=1`은 임의의 암기 숫자가 아니라 3-bit binary 자리값이다.
@@ -332,6 +341,7 @@ ls -l permission-test.txt
 
 ---
 
+<a name="section-10"></a>
 ## 10. 🔧 Troubleshooting
 
 ### 증상
@@ -395,6 +405,7 @@ ls -l config.conf
 
 ---
 
+<a name="section-11"></a>
 ## 11. 💼 실무 포인트
 
 실무에서 Permission 문제는 보통 다음과 같이 본다.
@@ -420,6 +431,7 @@ ls -ld parent-directory
 
 ---
 
+<a name="section-12"></a>
 ## 12. ✅ 핵심 정리
 
 - 기본 Permission class는 Owner / Group / Others다.
@@ -432,6 +444,7 @@ ls -ld parent-directory
 
 ---
 
+<a name="section-13"></a>
 ## 13. 🧠 복습 문제
 
 1. Owner / Group / Others는 각각 누구인가?

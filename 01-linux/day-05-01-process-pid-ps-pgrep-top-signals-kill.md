@@ -20,25 +20,25 @@
 
 ## 📚 목차
 
-1. Program / Process / Instance
-2. Kernel이 Process를 관리한다는 의미
-3. PID / PPID
-4. Foreground / Background
-5. Process State
-6. `ps`
-7. `ps -ef`
-8. `ps aux` / `ps auf`
-9. `ps -fp PID`
-10. `pgrep`
-11. `top`
-12. Signal
-13. `kill`, SIGTERM, SIGKILL
-14. 실제 실습
-15. 헷갈리기 쉬운 부분
-16. Troubleshooting
-17. 실무 포인트
-18. 핵심 정리
-19. 복습 문제
+1. [Program / Process / Instance](#section-1)
+2. [Kernel이 Process를 관리한다는 의미](#section-2)
+3. [PID / PPID](#section-3)
+4. [Foreground / Background](#section-4)
+5. [Process State](#section-5)
+6. [`ps`](#section-6)
+7. [`ps -ef`](#section-7)
+8. [`ps aux` / `ps auf`](#section-8)
+9. [`ps -fp PID`](#section-9)
+10. [`pgrep`](#section-10)
+11. [`top`](#section-11)
+12. [Signal](#section-12)
+13. [`kill`, SIGTERM, SIGKILL](#section-13)
+14. [실제 실습](#section-14)
+15. [헷갈리기 쉬운 부분](#section-15)
+16. [Troubleshooting](#section-16)
+17. [실무 포인트](#section-17)
+18. [핵심 정리](#section-18)
+19. [복습 문제](#section-19)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -61,6 +61,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Program / Process / Instance
 
 ### Program
@@ -104,6 +105,7 @@ sleep program
 
 ---
 
+<a name="section-2"></a>
 ## 2. Kernel이 Process를 관리한다는 의미
 
 “운영체제가 Process를 관리한다”는 말을 구체적으로 보면 Kernel이 각 Process에 대해 여러 실행 정보를 유지한다는 뜻이다.
@@ -131,6 +133,7 @@ Job은 Day 5-3에서 자세히 다룬다.
 
 ---
 
+<a name="section-3"></a>
 ## 3. PID / PPID
 
 ### PID — Process ID
@@ -170,6 +173,7 @@ PID 발견
 
 ---
 
+<a name="section-4"></a>
 ## 4. Foreground / Background
 
 ### Foreground
@@ -203,6 +207,7 @@ Job ID와 PID는 목적이 다른 번호다.
 
 ---
 
+<a name="section-5"></a>
 ## 5. Process State
 
 `ps`/`top`에서 상태 문자를 볼 수 있다.
@@ -235,6 +240,7 @@ Process 실행은 끝났지만 Parent가 exit status를 아직 회수하지 않�
 
 ---
 
+<a name="section-6"></a>
 ## 6. `ps` — Process Status
 
 `ps`는 **현재 시점의 Process table snapshot**을 출력한다.
@@ -265,6 +271,7 @@ CMD  → command name
 
 ---
 
+<a name="section-7"></a>
 ## 7. `ps -ef`
 
 `ps`는 역사적으로 여러 option syntax를 지원한다.
@@ -301,6 +308,7 @@ CMD  → 실행 명령
 
 ---
 
+<a name="section-8"></a>
 ## 8. `ps aux` / `ps auf`
 
 ### `ps aux`
@@ -345,6 +353,7 @@ ps auf
 
 ---
 
+<a name="section-9"></a>
 ## 9. `ps -fp PID`
 
 ```bash
@@ -366,6 +375,7 @@ pgrep으로 후보 찾기
 
 ---
 
+<a name="section-10"></a>
 ## 10. `pgrep`
 
 ### 기본
@@ -412,6 +422,7 @@ pgrep -af "sleep 900"
 
 ---
 
+<a name="section-11"></a>
 ## 11. `top`
 
 `top`은 시스템 상태와 Process 목록을 **주기적으로 갱신**한다.
@@ -444,6 +455,7 @@ PID USER %CPU %MEM S COMMAND
 
 ---
 
+<a name="section-12"></a>
 ## 12. Signal
 
 ### 한 줄 정의
@@ -470,6 +482,7 @@ SIGKILL과 SIGSTOP은 target Process가 catch/ignore할 수 없다.
 
 ---
 
+<a name="section-13"></a>
 ## 13. `kill`, SIGTERM, SIGKILL
 
 ### `kill`
@@ -514,6 +527,7 @@ Target Process가 catch/ignore할 수 없는 강제 종료 Signal이다.
 
 ---
 
+<a name="section-14"></a>
 ## 14. 🧪 실제 실습
 
 Foreground:
@@ -571,6 +585,7 @@ pgrep sleep
 
 ---
 
+<a name="section-15"></a>
 ## 15. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ Program 설치와 Process 실행은 다르다.
@@ -587,6 +602,7 @@ pgrep sleep
 
 ---
 
+<a name="section-16"></a>
 ## 16. 🔧 Troubleshooting
 
 ### 상황
@@ -646,6 +662,7 @@ pgrep -a sleep
 
 ---
 
+<a name="section-17"></a>
 ## 17. 💼 실무 포인트
 
 Process 장애 분석 질문:
@@ -665,6 +682,7 @@ State는 무엇인가?
 
 ---
 
+<a name="section-18"></a>
 ## 18. ✅ 핵심 정리
 
 - Process는 Kernel이 관리하는 실행 단위다.
@@ -679,6 +697,7 @@ State는 무엇인가?
 
 ---
 
+<a name="section-19"></a>
 ## 19. 🧠 복습 문제
 
 1. Program과 Process 차이는?
