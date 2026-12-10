@@ -20,29 +20,30 @@
 
 ## 📚 목차
 
-1. Package란 무엇인가
-2. 왜 패키지 관리 시스템이 필요한가
-3. `.deb` 패키지
-4. Dependency
-5. Repository
-6. 로컬에 무엇이 저장되는가
-7. `apt update`
-8. `apt install`
-9. `apt`와 `dpkg` 관계
-10. 설치/삭제 관련 apt 명령
-11. 패키지 조회 명령
-12. `apt policy`
-13. 패키지와 systemd 연결
-14. 운영 관점
-15. 헷갈리기 쉬운 부분
-16. 핵심 정리
-17. 복습 문제
+1. [Package란 무엇인가](#section-1)
+2. [왜 패키지 관리 시스템이 필요한가](#section-2)
+3. [`.deb` 패키지](#section-3)
+4. [Dependency](#section-4)
+5. [Repository](#section-5)
+6. [로컬에 무엇이 저장되는가](#section-6)
+7. [`apt update`](#section-7)
+8. [`apt install`](#section-8)
+9. [`apt`와 `dpkg` 관계](#section-9)
+10. [설치/삭제 관련 apt 명령](#section-10)
+11. [패키지 조회 명령](#section-11)
+12. [`apt policy`](#section-12)
+13. [패키지와 systemd 연결](#section-13)
+14. [운영 관점](#section-14)
+15. [헷갈리기 쉬운 부분](#section-15)
+16. [핵심 정리](#section-16)
+17. [복습 문제](#section-17)
 
 ---
 
-# 1. Package란 무엇인가
+<a name="section-1"></a>
+## 1. Package란 무엇인가
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Package는 프로그램을 설치·업데이트·삭제·관리할 수 있도록 실행 파일, 설정 파일, 라이브러리 정보, 메타데이터 등을 묶어 놓은 배포 단위다.**
 
@@ -72,17 +73,18 @@ Package
 
 이다.
 
-### Program
+#### Program
 
 실행 가능한 소프트웨어 자체에 가까운 개념.
 
-### Package
+#### Package
 
 Program을 시스템에 **배포하고 관리하기 위한 단위**.
 
 ---
 
-# 2. 왜 패키지 관리 시스템이 필요한가
+<a name="section-2"></a>
+## 2. 왜 패키지 관리 시스템이 필요한가
 
 패키지 관리자가 없다면 프로그램을 설치할 때 사람이 직접 다음을 관리해야 한다.
 
@@ -113,7 +115,8 @@ Program을 시스템에 **배포하고 관리하기 위한 단위**.
 
 ---
 
-# 3. Ubuntu의 패키지 형식 — `.deb`
+<a name="section-3"></a>
+## 3. Ubuntu의 패키지 형식 — `.deb`
 
 Ubuntu는 Debian 계열 배포판이므로 대표적으로 Debian Package 형식인:
 
@@ -142,9 +145,10 @@ nginx_1.24.0_amd64.deb
 
 ---
 
-# 4. Dependency — 의존성
+<a name="section-4"></a>
+## 4. Dependency — 의존성
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Dependency는 어떤 패키지나 프로그램이 정상적으로 설치·실행되기 위해 필요한 다른 패키지나 라이브러리다.**
 
@@ -173,9 +177,10 @@ Application A만 받아도 B와 C가 없다면 정상 실행되지 않을 수 �
 
 ---
 
-# 5. Repository란?
+<a name="section-5"></a>
+## 5. Repository란?
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Repository는 패키지 파일과 패키지 메타데이터를 제공하는 소프트웨어 저장소다.**
 
@@ -212,7 +217,8 @@ APT Repository
 
 ---
 
-# 6. 로컬에는 패키지가 전부 저장되어 있는가?
+<a name="section-6"></a>
+## 6. 로컬에는 패키지가 전부 저장되어 있는가?
 
 **아니다.**
 
@@ -242,7 +248,7 @@ nginx라는 패키지가 존재한다
 → 보통 필요할 때 Repository에서 다운로드
 ```
 
-### 비유
+#### 비유
 
 ```text
 Repository
@@ -257,13 +263,14 @@ apt install
 
 ---
 
-# 7. `apt update`
+<a name="section-7"></a>
+## 7. `apt update`
 
 ```bash
 sudo apt update
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **설정된 Repository에서 최신 패키지 목록과 메타데이터를 받아 로컬 Package Index를 갱신한다.**
 
@@ -300,7 +307,8 @@ apt update
 
 ---
 
-# 8. `apt install`
+<a name="section-8"></a>
+## 8. `apt install`
 
 예:
 
@@ -308,7 +316,7 @@ apt update
 sudo apt install nginx
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **로컬 패키지 정보를 바탕으로 설치할 패키지와 Dependency를 결정하고, Repository에서 실제 패키지 파일을 다운로드하여 설치하는 명령이다.**
 
@@ -344,9 +352,10 @@ apt install
 
 ---
 
-# 9. `apt`와 `dpkg`의 관계
+<a name="section-9"></a>
+## 9. `apt`와 `dpkg`의 관계
 
-## `dpkg`
+### `dpkg`
 
 **Debian 패키지(`.deb`)를 직접 설치·삭제·조회하는 저수준 패키지 관리 도구**다.
 
@@ -362,7 +371,7 @@ sudo dpkg -i package.deb
 install
 ```
 
-### dpkg의 특징
+#### dpkg의 특징
 
 ```text
 로컬 .deb 파일 직접 처리
@@ -375,7 +384,7 @@ install
 
 ---
 
-## `apt`
+### `apt`
 
 **Repository를 이용해 패키지를 검색하고, Dependency를 계산하며, 다운로드·설치·업데이트·삭제를 관리하는 고수준 도구**다.
 
@@ -395,7 +404,7 @@ dpkg 계층을 통해 패키지 설치/관리
 
 라고 이해할 수 있다.
 
-### 비교
+#### 비교
 
 | 항목 | apt | dpkg |
 |---|---|---|
@@ -418,9 +427,10 @@ dpkg
 
 ---
 
-# 10. 설치/삭제 관련 apt 명령
+<a name="section-10"></a>
+## 10. 설치/삭제 관련 apt 명령
 
-## `apt upgrade`
+### `apt upgrade`
 
 ```bash
 sudo apt upgrade
@@ -442,7 +452,7 @@ apt upgrade
 
 ---
 
-## `apt remove`
+### `apt remove`
 
 ```bash
 sudo apt remove nginx
@@ -454,7 +464,7 @@ sudo apt remove nginx
 
 ---
 
-## `apt purge`
+### `apt purge`
 
 ```bash
 sudo apt purge nginx
@@ -468,7 +478,7 @@ sudo apt purge nginx
 
 ---
 
-## `apt autoremove`
+### `apt autoremove`
 
 ```bash
 sudo apt autoremove
@@ -480,9 +490,10 @@ sudo apt autoremove
 
 ---
 
-# 11. 패키지 조회 명령
+<a name="section-11"></a>
+## 11. 패키지 조회 명령
 
-## apt 버전
+### apt 버전
 
 ```bash
 apt --version
@@ -502,7 +513,7 @@ apt 2.x.x (amd64)
 
 ---
 
-## dpkg 버전
+### dpkg 버전
 
 ```bash
 dpkg --version
@@ -512,7 +523,7 @@ dpkg --version
 
 ---
 
-## 설치된 패키지 목록
+### 설치된 패키지 목록
 
 ```bash
 apt list --installed
@@ -533,7 +544,7 @@ dpkg -l | grep nginx
 
 ---
 
-## 패키지 검색
+### 패키지 검색
 
 ```bash
 apt search nginx
@@ -543,7 +554,7 @@ apt search nginx
 
 ---
 
-## 패키지 상세 정보
+### 패키지 상세 정보
 
 ```bash
 apt show nginx
@@ -561,7 +572,7 @@ Installed-Size
 
 ---
 
-## 특정 파일이 어느 패키지 소속인지
+### 특정 파일이 어느 패키지 소속인지
 
 ```bash
 dpkg -S /usr/bin/ssh
@@ -577,7 +588,7 @@ openssh-client: /usr/bin/ssh
 
 ---
 
-## 패키지가 설치한 파일 목록
+### 패키지가 설치한 파일 목록
 
 ```bash
 dpkg -L openssh-client
@@ -597,7 +608,8 @@ list files
 
 ---
 
-# 12. `apt policy`
+<a name="section-12"></a>
+## 12. `apt policy`
 
 예:
 
@@ -632,7 +644,8 @@ Repository에서 설치 가능한 버전
 
 ---
 
-# 13. Package와 systemd 연결
+<a name="section-13"></a>
+## 13. Package와 systemd 연결
 
 Day 6에서 배운 systemd와 패키지 관리가 연결된다.
 
@@ -678,7 +691,8 @@ systemctl status SERVICE
 
 ---
 
-# 14. 💼 운영 관점
+<a name="section-14"></a>
+## 14. 💼 운영 관점
 
 운영 서버에서는 패키지 변경이 서비스에 영향을 줄 수 있다.
 
@@ -731,9 +745,10 @@ apt list --upgradable
 
 ---
 
-# 15. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-15"></a>
+## 15. ⚠️ 헷갈리기 쉬운 부분
 
-## Repository에 있는 패키지가 전부 내 서버에도 있는가?
+### Repository에 있는 패키지가 전부 내 서버에도 있는가?
 
 아니다.
 
@@ -749,7 +764,7 @@ Repository
 
 ---
 
-## `apt update`는 프로그램 업데이트인가?
+### `apt update`는 프로그램 업데이트인가?
 
 아니다.
 
@@ -763,7 +778,7 @@ apt upgrade
 
 ---
 
-## `apt install`은 패키지 정보만 가져오는가?
+### `apt install`은 패키지 정보만 가져오는가?
 
 아니다.
 
@@ -778,7 +793,7 @@ apt upgrade
 
 ---
 
-## `apt --version`은 Repository의 패키지 버전인가?
+### `apt --version`은 Repository의 패키지 버전인가?
 
 아니다.
 
@@ -798,7 +813,7 @@ apt policy PACKAGE
 
 ---
 
-## Package와 Repository 차이
+### Package와 Repository 차이
 
 ```text
 Package
@@ -810,7 +825,7 @@ Repository
 
 ---
 
-## 로컬 Package Index와 dpkg Database 차이
+### 로컬 Package Index와 dpkg Database 차이
 
 이 둘도 구분해야 한다.
 
@@ -834,7 +849,8 @@ dpkg Database
 
 ---
 
-# 16. ✅ 핵심 정리
+<a name="section-16"></a>
+## 16. ✅ 핵심 정리
 
 전체 구조를 한 번에 보면:
 
@@ -883,7 +899,8 @@ dpkg
 
 ---
 
-# 17. 🧪 Day 7-1 기본 조회 실습
+<a name="section-17"></a>
+## 17. 🧪 Day 7-1 기본 조회 실습
 
 안전한 읽기 전용 실습:
 
@@ -912,7 +929,7 @@ Installed / Candidate Version
 
 ---
 
-# 18. 🧠 복습 문제
+## 18. 🧠 복습 문제
 
 1. Program과 Package는 어떻게 다른가?
 2. Ubuntu에서 주로 사용하는 Package 형식은 무엇인가?
@@ -932,7 +949,7 @@ Installed / Candidate Version
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 **Day 7-2 — APT Repository 구조와 `apt update` 내부 흐름**
 

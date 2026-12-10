@@ -16,19 +16,19 @@
 
 ## 📚 목차
 
-1. Troubleshooting 기본 흐름
-2. 실습 환경
-3. 장애 1 — `ExecStart` 경로 오류
-4. 장애 2 — Script 실행 권한 오류
-5. 장애 3 — `daemon-reload` 누락
-6. 장애 4 — `Restart=on-failure` 확인
-7. `reset-failed`
-8. `daemon-reload` 필요 여부 비교
-9. 운영형 장애 대응 순서
-10. 헷갈리기 쉬운 부분
-11. 실무 포인트
-12. 핵심 정리
-13. 복습 문제
+1. [Troubleshooting 기본 흐름](#section-1)
+2. [실습 환경](#section-2)
+3. [장애 1 — `ExecStart` 경로 오류](#section-3)
+4. [장애 2 — Script 실행 권한 오류](#section-4)
+5. [장애 3 — `daemon-reload` 누락](#section-5)
+6. [장애 4 — `Restart=on-failure` 확인](#section-6)
+7. [`reset-failed`](#section-7)
+8. [`daemon-reload` 필요 여부 비교](#section-8)
+9. [운영형 장애 대응 순서](#section-9)
+10. [헷갈리기 쉬운 부분](#section-10)
+11. [실무 포인트](#section-11)
+12. [핵심 정리](#section-12)
+13. [복습 문제](#section-13)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -45,7 +45,8 @@
 
 ---
 
-# 1. Troubleshooting 기본 흐름
+<a name="section-1"></a>
+## 1. Troubleshooting 기본 흐름
 
 Service 장애 대응은 명령어를 무작정 반복하는 것이 아니라 다음 순서로 접근한다.
 
@@ -77,7 +78,8 @@ systemctl status UNIT
 
 ---
 
-# 2. 실습 환경
+<a name="section-2"></a>
+## 2. 실습 환경
 
 연습용 Service:
 
@@ -110,9 +112,10 @@ Restart=on-failure
 
 ---
 
-# 3. 장애 1 — `ExecStart` 경로 오류
+<a name="section-3"></a>
+## 3. 장애 1 — `ExecStart` 경로 오류
 
-## 증상 만들기
+### 증상 만들기
 
 `ExecStart=`를 존재하지 않는 경로로 변경한다.
 
@@ -133,7 +136,7 @@ sudo systemctl restart hello-systemd
 sudo systemctl start hello-systemd
 ```
 
-## 확인
+### 확인
 
 ```bash
 systemctl status hello-systemd
@@ -150,7 +153,7 @@ Failed at step EXEC
 
 문구는 systemd 버전에 따라 달라질 수 있으므로 **문자열 자체보다 의미를 해석하는 것**이 중요하다.
 
-## 가설과 원인 확정
+### 가설과 원인 확정
 
 ```bash
 systemctl cat hello-systemd
@@ -166,7 +169,7 @@ Unit의 ExecStart 경로
 실제 Script 경로
 ```
 
-## 조치
+### 조치
 
 ```ini
 ExecStart=/usr/local/bin/hello-system.sh
@@ -189,9 +192,10 @@ journalctl -u hello-systemd -n 20 --no-pager
 
 ---
 
-# 4. 장애 2 — Script 실행 권한 오류
+<a name="section-4"></a>
+## 4. 장애 2 — Script 실행 권한 오류
 
-## 증상 만들기
+### 증상 만들기
 
 먼저 Service를 중지한다.
 
@@ -212,7 +216,7 @@ ls -l /usr/local/bin/hello-system.sh
 sudo systemctl start hello-systemd
 ```
 
-## 확인
+### 확인
 
 ```bash
 systemctl status hello-systemd
@@ -226,7 +230,7 @@ Permission denied
 Failed at step EXEC
 ```
 
-## 원인
+### 원인
 
 ```text
 ExecStart 경로는 맞음
@@ -234,7 +238,7 @@ ExecStart 경로는 맞음
 → 하지만 execute(x) 권한 없음
 ```
 
-## 조치
+### 조치
 
 ```bash
 sudo chmod +x /usr/local/bin/hello-system.sh
@@ -248,7 +252,7 @@ systemctl status hello-systemd
 journalctl -u hello-systemd -n 20 --no-pager
 ```
 
-### 중요한 점
+#### 중요한 점
 
 이번에는 Unit 파일 자체를 수정하지 않았으므로:
 
@@ -260,7 +264,8 @@ daemon-reload 불필요
 
 ---
 
-# 5. 장애 3 — `daemon-reload` 누락
+<a name="section-5"></a>
+## 5. 장애 3 — `daemon-reload` 누락
 
 Unit 파일의 `Description=` 등을 수정하고 일부러 `daemon-reload`를 하지 않는다.
 
@@ -294,7 +299,7 @@ sudo systemctl daemon-reload
 systemctl show hello-systemd -p Description
 ```
 
-## 핵심 구분
+### 핵심 구분
 
 ```text
 daemon-reload
@@ -306,7 +311,8 @@ restart
 
 ---
 
-# 6. 장애 4 — `Restart=on-failure` 확인
+<a name="section-6"></a>
+## 6. 장애 4 — `Restart=on-failure` 확인
 
 정상 상태에서 Service를 시작한다.
 
@@ -361,13 +367,14 @@ sudo systemctl stop hello-systemd
 
 ---
 
-# 7. `systemctl reset-failed`
+<a name="section-7"></a>
+## 7. `systemctl reset-failed`
 
 ```bash
 sudo systemctl reset-failed hello-systemd
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **systemd가 기억 중인 Unit의 failed 상태 및 실패 관련 카운터를 초기화하는 명령이다.**
 
@@ -385,7 +392,8 @@ reset-failed
 
 ---
 
-# 8. `daemon-reload` 필요 여부 비교
+<a name="section-8"></a>
+## 8. `daemon-reload` 필요 여부 비교
 
 | 변경 내용 | `daemon-reload` |
 |---|---:|
@@ -403,7 +411,8 @@ reset-failed
 
 ---
 
-# 9. 운영형 장애 대응 순서
+<a name="section-9"></a>
+## 9. 운영형 장애 대응 순서
 
 ```text
 1. systemctl status UNIT
@@ -436,9 +445,10 @@ reset-failed
 
 ---
 
-# 10. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-10"></a>
+## 10. ⚠️ 헷갈리기 쉬운 부분
 
-## `failed`는 원인이 아니다
+### `failed`는 원인이 아니다
 
 ```text
 Active: failed
@@ -446,15 +456,15 @@ Active: failed
 
 는 결과 상태다. 실제 원인은 journal, Unit 설정, 파일, 권한, Process 등을 더 확인해야 한다.
 
-## status만 보고 끝내면 안 된다
+### status만 보고 끝내면 안 된다
 
 `systemctl status`는 빠른 요약이고 최근 로그 일부만 보여준다. 장애 원인 분석에는 `journalctl -u`를 함께 사용한다.
 
-## restart부터 누르면 원인 정보가 흐려질 수 있다
+### restart부터 누르면 원인 정보가 흐려질 수 있다
 
 운영에서는 먼저 상태와 로그를 확보한 뒤 조치하는 습관이 중요하다.
 
-## `kill -9`과 `systemctl stop`은 의미가 다르다
+### `kill -9`과 `systemctl stop`은 의미가 다르다
 
 ```text
 kill -9 PID
@@ -466,7 +476,8 @@ systemctl stop UNIT
 
 ---
 
-# 11. 💼 실무 포인트
+<a name="section-11"></a>
+## 11. 💼 실무 포인트
 
 좋지 않은 흐름:
 
@@ -503,7 +514,8 @@ systemctl stop UNIT
 
 ---
 
-# 12. ✅ 핵심 정리
+<a name="section-12"></a>
+## 12. ✅ 핵심 정리
 
 ```text
 ExecStart 경로 오류
@@ -541,7 +553,8 @@ status
 
 ---
 
-# 13. 🧠 복습 문제
+<a name="section-13"></a>
+## 13. 🧠 복습 문제
 
 1. `Active: failed`가 장애의 원인을 의미하지 않는 이유는?
 2. `ExecStart=`에 존재하지 않는 파일을 지정하면 무엇부터 확인해야 하는가?
@@ -556,7 +569,7 @@ status
 
 ---
 
-## Day 6 완료
+### Day 6 완료
 
 Day 6에서는 다음 흐름을 모두 학습했다.
 

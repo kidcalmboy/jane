@@ -19,27 +19,28 @@
 
 ## 📚 목차
 
-1. 실습 패키지와 목표
-2. 설치 전 상태 확인
-3. `apt install` 내부 흐름
-4. `dpkg -l` 상태 코드
-5. Package가 설치한 파일 확인
-6. File이 어느 Package 소속인지 확인
-7. 실행 파일과 실제 기능 검증
-8. `apt remove`
-9. `apt purge`
-10. `rc` 상태
-11. `apt autoremove`
-12. `--dry-run`
-13. apt와 dpkg 관점 비교
-14. 운영형 설치/삭제 절차
-15. 헷갈리기 쉬운 부분
-16. 핵심 정리
-17. 복습 문제
+1. [실습 패키지와 목표](#section-1)
+2. [설치 전 상태 확인](#section-2)
+3. [`apt install` 내부 흐름](#section-3)
+4. [`dpkg -l` 상태 코드](#section-4)
+5. [Package가 설치한 파일 확인](#section-5)
+6. [File이 어느 Package 소속인지 확인](#section-6)
+7. [실행 파일과 실제 기능 검증](#section-7)
+8. [`apt remove`](#section-8)
+9. [`apt purge`](#section-9)
+10. [`rc` 상태](#section-10)
+11. [`apt autoremove`](#section-11)
+12. [`--dry-run`](#section-12)
+13. [apt와 dpkg 관점 비교](#section-13)
+14. [운영형 설치/삭제 절차](#section-14)
+15. [헷갈리기 쉬운 부분](#section-15)
+16. [핵심 정리](#section-16)
+17. [복습 문제](#section-17)
 
 ---
 
-# 1. 실습 패키지와 목표
+<a name="section-1"></a>
+## 1. 실습 패키지와 목표
 
 이번 파트에서는 작은 CLI 패키지인:
 
@@ -75,7 +76,8 @@ systemd 영향이 없음
 
 ---
 
-# 2. 설치 전 상태 확인
+<a name="section-2"></a>
+## 2. 설치 전 상태 확인
 
 먼저 패키지가 현재 설치되어 있는지 확인한다.
 
@@ -118,7 +120,8 @@ Installed: (none)
 
 ---
 
-# 3. `apt install` 내부 흐름
+<a name="section-3"></a>
+## 3. `apt install` 내부 흐름
 
 설치:
 
@@ -150,7 +153,8 @@ dpkg Database에 설치 상태 기록
 
 ---
 
-# 4. `dpkg -l` 상태 코드
+<a name="section-4"></a>
+## 4. `dpkg -l` 상태 코드
 
 설치 후:
 
@@ -168,7 +172,7 @@ ii
 
 가 보인다.
 
-## `ii`의 의미
+### `ii`의 의미
 
 `dpkg -l` 앞의 두 글자는 각각 상태 정보를 나타낸다.
 
@@ -199,13 +203,14 @@ ii
 
 ---
 
-# 5. Package가 설치한 파일 확인 — `dpkg -L`
+<a name="section-5"></a>
+## 5. Package가 설치한 파일 확인 — `dpkg -L`
 
 ```bash
 dpkg -L tree
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **특정 Package가 시스템에 설치한 파일 목록을 확인한다.**
 
@@ -239,13 +244,14 @@ Files
 
 ---
 
-# 6. File이 어느 Package 소속인지 확인 — `dpkg -S`
+<a name="section-6"></a>
+## 6. File이 어느 Package 소속인지 확인 — `dpkg -S`
 
 ```bash
 dpkg -S /usr/bin/tree
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **특정 파일 경로가 어느 설치된 Debian Package에 속하는지 확인한다.**
 
@@ -277,7 +283,8 @@ dpkg -S
 
 ---
 
-# 7. 실행 파일 위치와 실제 기능 검증
+<a name="section-7"></a>
+## 7. 실행 파일 위치와 실제 기능 검증
 
 실행 파일 위치:
 
@@ -332,13 +339,14 @@ Package 설치 완료
 
 ---
 
-# 8. `apt remove`
+<a name="section-8"></a>
+## 8. `apt remove`
 
 ```bash
 sudo apt remove tree
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Package의 프로그램/실행 파일을 제거하는 데 중심을 둔 명령이다.**
 
@@ -360,13 +368,14 @@ dpkg -l | grep tree
 
 ---
 
-# 9. `apt purge`
+<a name="section-9"></a>
+## 9. `apt purge`
 
 ```bash
 sudo apt purge tree
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Package와 Package가 관리하는 설정 파일까지 제거하는 데 사용하는 명령이다.**
 
@@ -383,7 +392,8 @@ sudo apt purge tree
 
 ---
 
-# 10. `rc` 상태
+<a name="section-10"></a>
+## 10. `rc` 상태
 
 `dpkg -l`에서 경우에 따라:
 
@@ -413,13 +423,14 @@ c
 
 ---
 
-# 11. `apt autoremove`
+<a name="section-11"></a>
+## 11. `apt autoremove`
 
 ```bash
 sudo apt autoremove
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **다른 Package의 Dependency로 자동 설치되었지만 이제 더 이상 필요하지 않은 Package를 제거한다.**
 
@@ -443,7 +454,8 @@ B가 autoremove 대상이 될 수 있음
 
 ---
 
-# 12. `--dry-run`
+<a name="section-12"></a>
+## 12. `--dry-run`
 
 예:
 
@@ -451,7 +463,7 @@ B가 autoremove 대상이 될 수 있음
 sudo apt autoremove --dry-run
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **실제 변경 없이 실행했을 때 어떤 작업이 수행될지 미리 보여준다.**
 
@@ -469,7 +481,8 @@ sudo apt autoremove --dry-run
 
 ---
 
-# 13. apt와 dpkg의 관점 차이
+<a name="section-13"></a>
+## 13. apt와 dpkg의 관점 차이
 
 `apt policy tree`:
 
@@ -501,7 +514,8 @@ dpkg
 
 ---
 
-# 14. 설치 lifecycle 전체
+<a name="section-14"></a>
+## 14. 설치 lifecycle 전체
 
 ```text
 apt policy tree
@@ -531,7 +545,8 @@ tree --version
 
 ---
 
-# 15. 제거 lifecycle 전체
+<a name="section-15"></a>
+## 15. 제거 lifecycle 전체
 
 ```text
 apt remove tree
@@ -553,9 +568,10 @@ apt autoremove --dry-run
 
 ---
 
-# 16. 💼 운영형 설치/삭제 절차
+<a name="section-16"></a>
+## 16. 💼 운영형 설치/삭제 절차
 
-## 설치
+### 설치
 
 ```text
 1. Package 존재 여부 / 이름 확인
@@ -569,7 +585,7 @@ apt autoremove --dry-run
 9. Service Package라면 systemctl / journal까지 확인
 ```
 
-## 삭제
+### 삭제
 
 ```text
 1. 어떤 Package를 제거하는지 확인
@@ -584,7 +600,8 @@ apt autoremove --dry-run
 
 ---
 
-# 17. Service Package라면 Day 6와 연결
+<a name="section-17"></a>
+## 17. Service Package라면 Day 6와 연결
 
 `tree`는 CLI 프로그램이므로 systemd Service가 없다.
 
@@ -615,9 +632,9 @@ Port / 실제 기능 확인
 
 ---
 
-# 18. ⚠️ 헷갈리기 쉬운 부분
+## 18. ⚠️ 헷갈리기 쉬운 부분
 
-## `apt remove`와 `apt purge`
+### `apt remove`와 `apt purge`
 
 ```text
 remove
@@ -631,7 +648,7 @@ purge
 
 ---
 
-## `dpkg -L`과 `dpkg -S`
+### `dpkg -L`과 `dpkg -S`
 
 ```text
 dpkg -L PACKAGE
@@ -645,7 +662,7 @@ dpkg -S PATH
 
 ---
 
-## `apt policy`와 `dpkg -l`
+### `apt policy`와 `dpkg -l`
 
 ```text
 apt policy
@@ -657,7 +674,7 @@ dpkg -l
 
 ---
 
-## `autoremove`는 무조건 안전한가?
+### `autoremove`는 무조건 안전한가?
 
 아니다.
 
@@ -673,7 +690,7 @@ sudo apt autoremove --dry-run
 
 ---
 
-# 19. 🔧 Troubleshooting 시작점
+## 19. 🔧 Troubleshooting 시작점
 
 `apt install PACKAGE`가 실패하면 무작정 반복하지 않는다.
 
@@ -693,7 +710,7 @@ sudo apt autoremove --dry-run
 
 ---
 
-# 20. 🧪 Day 7-3 실습 명령
+## 20. 🧪 Day 7-3 실습 명령
 
 ```bash
 apt policy tree
@@ -714,7 +731,7 @@ dpkg -l | grep tree
 sudo apt autoremove --dry-run
 ```
 
-### 실습에서 확인해야 하는 것
+#### 실습에서 확인해야 하는 것
 
 ```text
 설치 전 Installed / Candidate
@@ -732,7 +749,7 @@ autoremove가 제거하려는 대상
 
 ---
 
-# 21. 명령어 구조 빠른 해석
+## 21. 명령어 구조 빠른 해석
 
 ```bash
 dpkg -l
@@ -771,7 +788,7 @@ sudo apt autoremove --dry-run
 
 ---
 
-# 22. ✅ 핵심 정리
+## 22. ✅ 핵심 정리
 
 ```text
 apt policy PACKAGE
@@ -814,7 +831,7 @@ apt autoremove
 
 ---
 
-# 23. 🧠 복습 문제
+## 23. 🧠 복습 문제
 
 1. `apt policy tree`에서 Installed와 Candidate는 각각 무엇인가?
 2. `apt install`이 실제 설치하기 전 어떤 정보를 참고하는가?
@@ -831,7 +848,7 @@ apt autoremove
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 **Day 7-4 — Package 업데이트, Version, hold/unhold, upgrade/full-upgrade**
 

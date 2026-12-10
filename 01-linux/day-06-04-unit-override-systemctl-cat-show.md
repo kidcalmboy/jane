@@ -20,22 +20,22 @@
 
 ## 📚 목차
 
-1. 왜 Unit 파일 하나만 보면 부족한가
-2. Unit 파일 경로와 우선순위
-3. Drop-in Override
-4. `systemctl edit`
-5. `systemctl cat`
-6. `systemctl show`
-7. 주요 Property 해석
-8. `status` / `cat` / `show` 비교
-9. Override 주의점
-10. `daemon-reload` 다시 정리
-11. 🧪 실제 Ubuntu 실습
-12. ⚠️ 헷갈리기 쉬운 부분
-13. 🔧 Troubleshooting
-14. 💼 실무 포인트
-15. ✅ 핵심 정리
-16. 🧠 복습 문제
+1. [왜 Unit 파일 하나만 보면 부족한가](#section-1)
+2. [Unit 파일 경로와 우선순위](#section-2)
+3. [Drop-in Override](#section-3)
+4. [`systemctl edit`](#section-4)
+5. [`systemctl cat`](#section-5)
+6. [`systemctl show`](#section-6)
+7. [주요 Property 해석](#section-7)
+8. [`status` / `cat` / `show` 비교](#section-8)
+9. [Override 주의점](#section-9)
+10. [`daemon-reload` 다시 정리](#section-10)
+11. [🧪 실제 Ubuntu 실습](#section-11)
+12. [⚠️ 헷갈리기 쉬운 부분](#section-12)
+13. [🔧 Troubleshooting](#section-13)
+14. [💼 실무 포인트](#section-14)
+15. [✅ 핵심 정리](#section-15)
+16. [🧠 복습 문제](#section-16)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -51,7 +51,8 @@
 
 ---
 
-# 1. 왜 Unit 파일 하나만 보면 부족한가
+<a name="section-1"></a>
+## 1. 왜 Unit 파일 하나만 보면 부족한가
 
 systemd Unit은 하나의 파일만 보고 최종 동작이 결정된다고 생각하면 안 된다.
 
@@ -83,7 +84,8 @@ systemd Unit은 하나의 파일만 보고 최종 동작이 결정된다고 생�
 
 ---
 
-# 2. Unit 파일 경로와 우선순위
+<a name="section-2"></a>
+## 2. Unit 파일 경로와 우선순위
 
 대표적인 systemd Unit 경로:
 
@@ -104,7 +106,7 @@ systemd Unit은 하나의 파일만 보고 최종 동작이 결정된다고 생�
 ↓ 낮은 우선순위
 ```
 
-## `/usr/lib/systemd/system/`
+### `/usr/lib/systemd/system/`
 
 주로 패키지가 설치한 기본 Unit 파일이 위치한다.
 
@@ -114,13 +116,13 @@ systemd Unit은 하나의 파일만 보고 최종 동작이 결정된다고 생�
 
 Ubuntu 환경에서는 `/lib/systemd/system/`이 보일 수도 있으며 배포판/버전에 따라 경로 표현이 다를 수 있다.
 
-## `/run/systemd/system/`
+### `/run/systemd/system/`
 
 런타임 중 임시로 생성되는 Unit 관련 설정이 위치할 수 있다.
 
 `/run`은 일반적으로 재부팅 시 초기화되는 런타임 영역이다.
 
-## `/etc/systemd/system/`
+### `/etc/systemd/system/`
 
 관리자가 직접 만든 Unit이나 Override를 두는 대표 위치다.
 
@@ -128,7 +130,7 @@ Ubuntu 환경에서는 `/lib/systemd/system/`이 보일 수도 있으며 배포�
 관리자 정책 / 로컬 변경
 ```
 
-### 왜 패키지 기본 파일을 직접 수정하지 않는가
+#### 왜 패키지 기본 파일을 직접 수정하지 않는가
 
 ```text
 /usr/lib/systemd/system/nginx.service 수정
@@ -144,9 +146,10 @@ Ubuntu 환경에서는 `/lib/systemd/system/`이 보일 수도 있으며 배포�
 
 ---
 
-# 3. Drop-in Override
+<a name="section-3"></a>
+## 3. Drop-in Override
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Drop-in Override는 기존 Unit 전체를 복사하지 않고 변경할 설정만 별도 파일에 추가하는 방식이다.**
 
@@ -169,7 +172,7 @@ Restart=on-failure
 
 처럼 필요한 부분만 기록할 수 있다.
 
-### 장점
+#### 장점
 
 ```text
 변경 범위가 작음
@@ -180,7 +183,8 @@ Restart=on-failure
 
 ---
 
-# 4. `systemctl edit`
+<a name="section-4"></a>
+## 4. `systemctl edit`
 
 ```bash
 sudo systemctl edit nginx
@@ -198,9 +202,10 @@ sudo systemctl edit nginx
 
 ---
 
-# 5. `systemctl cat`
+<a name="section-5"></a>
+## 5. `systemctl cat`
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`systemctl cat UNIT`은 systemd가 해당 Unit에 사용할 기본 Unit 파일과 Drop-in 파일을 함께 확인하는 명령이다.**
 
@@ -226,7 +231,7 @@ Override가 있다면 별도 경로도 이어서 표시될 수 있다.
 ...
 ```
 
-### 왜 `cat /usr/lib/...`보다 유용한가
+#### 왜 `cat /usr/lib/...`보다 유용한가
 
 ```text
 cat 특정 파일
@@ -240,9 +245,10 @@ systemctl cat UNIT
 
 ---
 
-# 6. `systemctl show`
+<a name="section-6"></a>
+## 6. `systemctl show`
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`systemctl show UNIT`은 systemd가 현재 해당 Unit에 대해 인식하고 있는 상세 Property를 출력한다.**
 
@@ -260,7 +266,7 @@ systemctl show ssh \
   -p SubState
 ```
 
-## `-p`
+### `-p`
 
 ```text
 -p = property
@@ -270,9 +276,10 @@ systemctl show ssh \
 
 ---
 
-# 7. 주요 Property 해석
+<a name="section-7"></a>
+## 7. 주요 Property 해석
 
-## `FragmentPath`
+### `FragmentPath`
 
 예:
 
@@ -282,7 +289,7 @@ FragmentPath=/usr/lib/systemd/system/ssh.service
 
 systemd가 해당 Unit의 주된 Unit 파일로 읽은 경로를 의미한다.
 
-## `UnitFileState`
+### `UnitFileState`
 
 예:
 
@@ -298,7 +305,7 @@ systemctl is-enabled ssh
 
 에서 확인하던 개념과 연결된다.
 
-## `ActiveState`
+### `ActiveState`
 
 예:
 
@@ -318,7 +325,7 @@ activating
 deactivating
 ```
 
-## `SubState`
+### `SubState`
 
 예:
 
@@ -352,7 +359,8 @@ running → SubState
 
 ---
 
-# 8. `status` / `cat` / `show` 비교
+<a name="section-8"></a>
+## 8. `status` / `cat` / `show` 비교
 
 | 명령 | 중심 관점 | 주요 목적 |
 |---|---|---|
@@ -379,7 +387,8 @@ show
 
 ---
 
-# 9. Override 주의점
+<a name="section-9"></a>
+## 9. Override 주의점
 
 Override는 단순히 "아래 파일이 위 파일의 같은 줄을 무조건 덮어쓴다"라고 이해하면 부족하다.
 
@@ -410,7 +419,8 @@ ExecStart=/new/path/program
 
 ---
 
-# 10. `daemon-reload` 다시 정리
+<a name="section-10"></a>
+## 10. `daemon-reload` 다시 정리
 
 Unit 파일 또는 Drop-in을 변경하면:
 
@@ -445,17 +455,18 @@ daemon-reload
 
 ---
 
-# 11. 🧪 실제 Ubuntu 실습
+<a name="section-11"></a>
+## 11. 🧪 실제 Ubuntu 실습
 
 이번 실습은 SSH로 서버에 접속한 상태이므로 **서비스를 수정하거나 중지하지 않고 읽기 전용 조회만 수행**했다.
 
-## 11-1. SSH Unit 파일 확인
+### 11-1. SSH Unit 파일 확인
 
 ```bash
 systemctl cat ssh
 ```
 
-### 확인 목표
+#### 확인 목표
 
 ```text
 ssh.service 기본 Unit 파일 위치
@@ -465,7 +476,7 @@ Drop-in Override 존재 여부
 
 실제 출력은 환경/Ubuntu 버전에 따라 다를 수 있으므로 문서에는 특정 결과를 추정해서 기록하지 않는다.
 
-## 11-2. systemd가 인식한 Property 확인
+### 11-2. systemd가 인식한 Property 확인
 
 ```bash
 systemctl show ssh \
@@ -475,7 +486,7 @@ systemctl show ssh \
   -p SubState
 ```
 
-### 확인 목표
+#### 확인 목표
 
 ```text
 FragmentPath  → 주 Unit 파일 경로
@@ -484,7 +495,7 @@ ActiveState   → 큰 범주 상태
 SubState      → 세부 상태
 ```
 
-## 11-3. 설치된 Service Unit 목록 확인
+### 11-3. 설치된 Service Unit 목록 확인
 
 ```bash
 systemctl list-unit-files --type=service | head -20
@@ -506,7 +517,7 @@ head -20
 → 앞 20줄만 출력
 ```
 
-### `list-units`와 `list-unit-files` 비교
+#### `list-units`와 `list-unit-files` 비교
 
 ```text
 systemctl list-units
@@ -520,34 +531,35 @@ systemctl list-unit-files
 
 ---
 
-# 12. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-12"></a>
+## 12. ⚠️ 헷갈리기 쉬운 부분
 
-## `/usr/lib/systemd/system/`이 항상 최종 설정은 아니다
+### `/usr/lib/systemd/system/`이 항상 최종 설정은 아니다
 
 > ⚠️ 처음에는 기본 Unit 파일 하나만 보면 된다고 생각하기 쉽다. 실제로는 `/etc/systemd/system/`의 Override나 다른 설정이 더 높은 우선순위로 적용될 수 있다.
 
-## `systemctl cat`과 `systemctl show`
+### `systemctl cat`과 `systemctl show`
 
 ```text
 cat  → 설정 파일 관점
 show → systemd가 인식한 Property 관점
 ```
 
-## `ActiveState`와 `SubState`
+### `ActiveState`와 `SubState`
 
 ```text
 ActiveState → 큰 상태
 SubState    → 세부 상태
 ```
 
-## `daemon-reload`와 `restart`
+### `daemon-reload`와 `restart`
 
 ```text
 daemon-reload → Unit 정의 다시 읽기
 restart       → Service Process 재시작
 ```
 
-## `list-units`와 `list-unit-files`
+### `list-units`와 `list-unit-files`
 
 ```text
 list-units      → 로드된 Unit 관점
@@ -556,15 +568,16 @@ list-unit-files → 설치된 Unit 파일/enable 상태 관점
 
 ---
 
-# 13. 🔧 Troubleshooting
+<a name="section-13"></a>
+## 13. 🔧 Troubleshooting
 
-## 증상
+### 증상
 
 ```text
 "Unit 파일을 수정했는데 서비스 동작이 예상과 다르다."
 ```
 
-## 접근
+### 접근
 
 ```text
 1. systemctl cat UNIT
@@ -584,7 +597,7 @@ list-unit-files → 설치된 Unit 파일/enable 상태 관점
 6. 필요하면 실제 Process / Port / 기능 검증
 ```
 
-### 가능한 원인
+#### 가능한 원인
 
 ```text
 다른 Drop-in Override 존재
@@ -596,7 +609,8 @@ Service restart/reload가 필요한데 수행하지 않음
 
 ---
 
-# 14. 💼 실무 포인트
+<a name="section-14"></a>
+## 14. 💼 실무 포인트
 
 Service 설정 조사 시 다음 순서를 습관화한다.
 
@@ -625,7 +639,8 @@ status
 
 ---
 
-# 15. ✅ 핵심 정리
+<a name="section-15"></a>
+## 15. ✅ 핵심 정리
 
 ```text
 /usr/lib/systemd/system/
@@ -671,7 +686,8 @@ daemon-reload
 
 ---
 
-# 16. 🧠 복습 문제
+<a name="section-16"></a>
+## 16. 🧠 복습 문제
 
 1. `/usr/lib/systemd/system/`과 `/etc/systemd/system/`의 역할 차이는 무엇인가?
 2. 패키지가 제공한 Unit 파일을 직접 수정하는 것이 위험한 이유는 무엇인가?
@@ -691,7 +707,7 @@ daemon-reload
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 다음은 **안전한 연습용 systemd Service Unit을 직접 생성**한다.
 

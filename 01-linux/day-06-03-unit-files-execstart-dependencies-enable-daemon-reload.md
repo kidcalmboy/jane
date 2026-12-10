@@ -20,22 +20,22 @@
 
 ## 📚 목차
 
-1. Unit 파일이란?
-2. Unit 파일의 세 가지 주요 섹션
-3. `[Unit]` — 설명, 의존 관계, 시작 순서
-4. `[Service]` — Process 실행과 lifecycle
-5. `Type=` — 서비스 시작 완료 판단 방식
-6. `ExecStartPre` / `ExecStart` / `ExecStop` / `ExecReload`
-7. `Restart=` 정책
-8. `[Install]`과 Target
-9. `enable`과 Symbolic Link
-10. Unit 파일 위치와 Override
-11. `daemon-reload`
-12. 주요 조회 명령
-13. 헷갈리기 쉬운 부분
-14. 실무 운영 흐름
-15. 핵심 정리
-16. 복습 문제
+1. [Unit 파일이란?](#section-1)
+2. [Unit 파일의 세 가지 주요 섹션](#section-2)
+3. [`[Unit]` — 설명, 의존 관계, 시작 순서](#section-3)
+4. [`[Service]` — Process 실행과 lifecycle](#section-4)
+5. [`Type=` — 서비스 시작 완료 판단 방식](#section-5)
+6. [`ExecStartPre` / `ExecStart` / `ExecStop` / `ExecReload`](#section-6)
+7. [`Restart=` 정책](#section-7)
+8. [`[Install]`과 Target](#section-8)
+9. [`enable`과 Symbolic Link](#section-9)
+10. [Unit 파일 위치와 Override](#section-10)
+11. [`daemon-reload`](#section-11)
+12. [주요 조회 명령](#section-12)
+13. [헷갈리기 쉬운 부분](#section-13)
+14. [실무 운영 흐름](#section-14)
+15. [핵심 정리](#section-15)
+16. [복습 문제](#section-16)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -51,9 +51,10 @@
 
 ---
 
-# 1. Unit 파일이란?
+<a name="section-1"></a>
+## 1. Unit 파일이란?
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Unit 파일은 systemd에게 특정 Unit을 어떻게 관리해야 하는지 알려주는 설정 파일이다.**
 
@@ -75,7 +76,8 @@ systemd
 
 ---
 
-# 2. Unit 파일의 세 가지 주요 섹션
+<a name="section-2"></a>
+## 2. Unit 파일의 세 가지 주요 섹션
 
 Service Unit에서는 주로 다음 세 섹션을 만난다.
 
@@ -97,7 +99,8 @@ Service Unit에서는 주로 다음 세 섹션을 만난다.
 
 ---
 
-# 3. `[Unit]` — 설명, 의존 관계, 시작 순서
+<a name="section-3"></a>
+## 3. `[Unit]` — 설명, 의존 관계, 시작 순서
 
 예:
 
@@ -108,11 +111,11 @@ Requires=database.service
 After=network.target database.service
 ```
 
-## `Description=`
+### `Description=`
 
 사람이 읽기 위한 Unit 설명이다. `systemctl status`의 첫 줄에서 볼 수 있는 설명과 연결된다.
 
-## `After=` / `Before=`
+### `After=` / `Before=`
 
 **Ordering Dependency**, 즉 시작·종료 순서를 정의한다.
 
@@ -132,15 +135,15 @@ Requires= / Wants=
 → 활성화 의존 관계
 ```
 
-## `Requires=`
+### `Requires=`
 
 상대적으로 강한 의존 관계다. 현재 Unit이 활성화될 때 지정한 Unit도 함께 활성화하도록 요구한다. 필요한 Unit의 활성화 실패가 현재 Unit의 시작에도 영향을 줄 수 있다.
 
-## `Wants=`
+### `Wants=`
 
 `Requires=`보다 약한 의존 관계다. 지정한 Unit을 함께 활성화하려고 하지만, 그 Unit의 실패를 현재 Unit의 실패와 강하게 묶지 않는다.
 
-### 비교
+#### 비교
 
 | 설정 | 의미 |
 |---|---|
@@ -168,7 +171,8 @@ database.service가 필요하고
 
 ---
 
-# 4. `[Service]` — Process 실행과 Lifecycle
+<a name="section-4"></a>
+## 4. `[Service]` — Process 실행과 Lifecycle
 
 예:
 
@@ -196,9 +200,10 @@ systemd가 Unit과 cgroup 관점에서 추적
 
 ---
 
-# 5. `Type=` — 서비스 시작 완료 판단 방식
+<a name="section-5"></a>
+## 5. `Type=` — 서비스 시작 완료 판단 방식
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`Type=`은 systemd가 해당 Service의 시작 과정을 어떻게 해석하고, 언제 시작이 완료됐다고 판단할지 결정하는 설정이다.**
 
@@ -218,9 +223,10 @@ systemd가 Unit과 cgroup 관점에서 추적
 
 ---
 
-# 6. 실행 관련 Directive
+<a name="section-6"></a>
+## 6. 실행 관련 Directive
 
-## `ExecStartPre=`
+### `ExecStartPre=`
 
 실제 `ExecStart=` 이전에 실행할 명령이다.
 
@@ -244,7 +250,7 @@ ExecStartPre
 ExecStart
 ```
 
-## `ExecStart=`
+### `ExecStart=`
 
 Service의 핵심 실행 명령이다.
 
@@ -266,11 +272,11 @@ ExecStart 확인
 Kernel이 sshd Process 관리
 ```
 
-## `ExecStop=`
+### `ExecStop=`
 
 정의되어 있다면 서비스 종료 시 사용할 명령을 지정할 수 있다. 모든 Unit이 반드시 `ExecStop=`을 직접 정의하는 것은 아니다.
 
-## `ExecReload=`
+### `ExecReload=`
 
 서비스 설정 재적용 방법을 정의할 수 있다.
 
@@ -286,7 +292,8 @@ ExecReload 또는 해당 서비스의 reload 동작 수행
 
 ---
 
-# 7. `Restart=` 정책
+<a name="section-7"></a>
+## 7. `Restart=` 정책
 
 `Restart=`는 Service Process가 종료됐을 때 systemd가 자동 재시작할지를 결정하는 정책이다.
 
@@ -321,7 +328,8 @@ Restart 정책 확인
 
 ---
 
-# 8. `[Install]`과 Target
+<a name="section-8"></a>
+## 8. `[Install]`과 Target
 
 예:
 
@@ -330,7 +338,7 @@ Restart 정책 확인
 WantedBy=multi-user.target
 ```
 
-## `.target`이란?
+### `.target`이란?
 
 **여러 Unit을 논리적으로 묶거나 특정 시스템 상태를 표현하는 systemd Unit Type**이다.
 
@@ -340,7 +348,8 @@ WantedBy=multi-user.target
 
 ---
 
-# 9. `enable`과 Symbolic Link
+<a name="section-9"></a>
+## 9. `enable`과 Symbolic Link
 
 `systemctl enable`은 단순히 "enabled=true" 같은 값을 저장하는 명령으로만 이해하면 부족하다.
 
@@ -356,7 +365,7 @@ systemd에서는 일반적으로 Target의 `.wants/` 또는 관련 디렉터리�
 
 그래서 `start`와 `enable`은 내부 목적부터 다르다.
 
-### `start`
+#### `start`
 
 ```text
 지금 Unit 활성화
@@ -366,7 +375,7 @@ Unit 정의 확인
 ExecStart 실행
 ```
 
-### `enable`
+#### `enable`
 
 ```text
 향후 boot/Target 활성화 시
@@ -381,7 +390,8 @@ start ≠ enable
 
 ---
 
-# 10. Unit 파일 위치와 Override
+<a name="section-10"></a>
+## 10. Unit 파일 위치와 Override
 
 대표 경로:
 
@@ -391,11 +401,11 @@ start ≠ enable
 /run/systemd/system/
 ```
 
-## `/usr/lib/systemd/system/`
+### `/usr/lib/systemd/system/`
 
 일반적으로 패키지가 제공하는 기본 Unit 파일이 위치한다.
 
-## `/etc/systemd/system/`
+### `/etc/systemd/system/`
 
 관리자가 만든 Unit 또는 관리자 설정/override가 위치할 수 있다.
 
@@ -405,9 +415,10 @@ start ≠ enable
 
 ---
 
-# 11. `systemctl daemon-reload`
+<a name="section-11"></a>
+## 11. `systemctl daemon-reload`
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`systemctl daemon-reload`는 systemd Manager에게 Unit 파일과 관련 설정을 다시 읽으라고 요청하는 명령이다.**
 
@@ -425,7 +436,7 @@ systemctl daemon-reload
 Unit 정의 다시 로드
 ```
 
-### 중요한 구분
+#### 중요한 구분
 
 ```text
 daemon-reload
@@ -442,9 +453,10 @@ restart UNIT
 
 ---
 
-# 12. 주요 조회 명령
+<a name="section-12"></a>
+## 12. 주요 조회 명령
 
-## `systemctl cat UNIT`
+### `systemctl cat UNIT`
 
 Unit 원본과 systemd가 인식하는 drop-in 설정을 함께 확인할 때 유용하다.
 
@@ -454,11 +466,11 @@ systemctl cat ssh
 
 파일 경로 하나만 `cat`하는 것보다 **override를 놓칠 가능성을 줄일 수 있다.**
 
-## `systemctl list-units`
+### `systemctl list-units`
 
 현재 systemd Manager가 로드한 Unit을 런타임 관점에서 조회한다.
 
-## `systemctl list-unit-files`
+### `systemctl list-unit-files`
 
 시스템에 존재하는 Unit 파일과 enable 관련 상태를 조회한다.
 
@@ -472,7 +484,8 @@ list-unit-files
 
 ---
 
-# 13. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-13"></a>
+## 13. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ `After=`는 의존성을 자동으로 만드는 설정이 아니다. **순서(Ordering)**와 **활성화 의존성(Requires/Wants)**은 별도로 생각해야 한다.
 
@@ -488,7 +501,8 @@ list-unit-files
 
 ---
 
-# 14. 💼 실무 운영 흐름
+<a name="section-14"></a>
+## 14. 💼 실무 운영 흐름
 
 Unit 설정과 관련된 문제라면 다음 순서로 접근하는 습관이 좋다.
 
@@ -524,7 +538,8 @@ Process / Port 확인
 
 ---
 
-# 15. ✅ 핵심 정리
+<a name="section-15"></a>
+## 15. ✅ 핵심 정리
 
 ```text
 Unit File
@@ -579,7 +594,8 @@ Unit 변경
 
 ---
 
-# 16. 🧠 복습 문제
+<a name="section-16"></a>
+## 16. 🧠 복습 문제
 
 1. Unit 파일과 실행 프로그램은 어떻게 다른가?
 2. `[Unit]`, `[Service]`, `[Install]`은 각각 어떤 질문에 답하는 영역인가?
@@ -596,7 +612,7 @@ Unit 변경
 
 ---
 
-## 다음 실습
+### 다음 실습
 
 SSH 서비스는 현재 원격 접속 경로이므로 우선 읽기 전용으로 Unit 정의를 관찰한다.
 

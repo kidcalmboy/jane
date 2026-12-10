@@ -23,26 +23,27 @@
 
 ## 📚 목차
 
-1. 전체 동작 구조
-2. APT Repository 설정 파일
-3. Repository 한 줄 해석
-4. Suite와 Component
-5. `apt update` 내부 동작
-6. Package Metadata
-7. `Packages`, `Release`, `InRelease`
-8. Signature와 Checksum
-9. `apt update` 출력 해석
-10. 로컬 저장 위치
-11. `apt install`과의 연결
-12. 외부 Repository
-13. `apt update` 장애 원인
-14. 실무 운영 관점
-15. 핵심 정리
-16. 복습 문제
+1. [전체 동작 구조](#section-1)
+2. [APT Repository 설정 파일](#section-2)
+3. [Repository 한 줄 해석](#section-3)
+4. [Suite와 Component](#section-4)
+5. [`apt update` 내부 동작](#section-5)
+6. [Package Metadata](#section-6)
+7. [`Packages`, `Release`, `InRelease`](#section-7)
+8. [Signature와 Checksum](#section-8)
+9. [`apt update` 출력 해석](#section-9)
+10. [로컬 저장 위치](#section-10)
+11. [`apt install`과의 연결](#section-11)
+12. [외부 Repository](#section-12)
+13. [`apt update` 장애 원인](#section-13)
+14. [실무 운영 관점](#section-14)
+15. [핵심 정리](#section-15)
+16. [복습 문제](#section-16)
 
 ---
 
-# 1. 전체 동작 구조
+<a name="section-1"></a>
+## 1. 전체 동작 구조
 
 APT 패키지 관리는 다음 흐름으로 이해할 수 있다.
 
@@ -66,7 +67,8 @@ apt search / apt policy / apt install이 이 정보를 사용
 
 ---
 
-# 2. APT Repository 설정 파일
+<a name="section-2"></a>
+## 2. APT Repository 설정 파일
 
 대표 위치:
 
@@ -75,7 +77,7 @@ apt search / apt policy / apt install이 이 정보를 사용
 /etc/apt/sources.list.d/
 ```
 
-## `/etc/apt/sources.list`
+### `/etc/apt/sources.list`
 
 전통적인 Repository 설정 파일이다.
 
@@ -85,7 +87,7 @@ apt search / apt policy / apt install이 이 정보를 사용
 deb http://archive.ubuntu.com/ubuntu noble main universe
 ```
 
-## `/etc/apt/sources.list.d/`
+### `/etc/apt/sources.list.d/`
 
 Repository 설정을 파일별로 나눠 관리할 수 있는 디렉터리다.
 
@@ -111,7 +113,8 @@ sources.list만 확인
 
 ---
 
-# 3. Repository 한 줄 해석
+<a name="section-3"></a>
+## 3. Repository 한 줄 해석
 
 예:
 
@@ -137,7 +140,8 @@ main universe
 
 ---
 
-# 4. Suite / Distribution
+<a name="section-4"></a>
+## 4. Suite / Distribution
 
 예:
 
@@ -163,7 +167,8 @@ Ubuntu 24.04 → noble
 
 ---
 
-# 5. Component
+<a name="section-5"></a>
+## 5. Component
 
 대표적인 Ubuntu Repository Component:
 
@@ -191,7 +196,8 @@ multiverse
 
 ---
 
-# 6. `apt update` 내부 동작
+<a name="section-6"></a>
+## 6. `apt update` 내부 동작
 
 ```bash
 sudo apt update
@@ -223,9 +229,10 @@ apt update
 
 ---
 
-# 7. Package Metadata란?
+<a name="section-7"></a>
+## 7. Package Metadata란?
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Metadata는 패키지 파일 자체가 아니라 그 패키지를 설명하는 정보다.**
 
@@ -255,7 +262,8 @@ APT는 이 정보를 보고:
 
 ---
 
-# 8. `Packages` Index
+<a name="section-8"></a>
+## 8. `Packages` Index
 
 Repository에는 패키지 목록을 담은 Index가 있다.
 
@@ -276,7 +284,8 @@ APT는 이 정보를 바탕으로 패키지 검색과 설치 후보를 판단한
 
 ---
 
-# 9. `Release` / `InRelease`
+<a name="section-9"></a>
+## 9. `Release` / `InRelease`
 
 Repository에는 Package 목록뿐 아니라 Repository 자체에 대한 Metadata도 존재한다.
 
@@ -304,7 +313,8 @@ Repository Metadata
 
 ---
 
-# 10. 왜 Signature와 Checksum이 필요한가
+<a name="section-10"></a>
+## 10. 왜 Signature와 Checksum이 필요한가
 
 패키지 관리에서는 단순히 파일을 내려받는 것보다 **신뢰성과 무결성**이 중요하다.
 
@@ -317,7 +327,7 @@ APT는 다음을 확인해야 한다.
 
 ---
 
-## Checksum
+### Checksum
 
 **파일 내용이 바뀌었는지 검증하기 위한 요약값**이다.
 
@@ -333,7 +343,7 @@ Downloaded File Checksum
 
 ---
 
-## Digital Signature
+### Digital Signature
 
 Repository 제공자가 Metadata에 디지털 서명을 하고, 시스템은 신뢰하는 Public Key로 이를 검증한다.
 
@@ -353,7 +363,8 @@ Ubuntu
 
 ---
 
-# 11. `apt update` 출력 해석
+<a name="section-11"></a>
+## 11. `apt update` 출력 해석
 
 실행:
 
@@ -374,7 +385,8 @@ sudo apt update
 
 ---
 
-# 12. Package Index는 어디에 저장되는가
+<a name="section-12"></a>
+## 12. Package Index는 어디에 저장되는가
 
 APT가 Repository에서 받아온 Package Index는 보통:
 
@@ -401,7 +413,8 @@ Repository의 최신 패키지 정보
 
 ---
 
-# 13. 실제 `.deb` Package 파일은 어디에 저장되는가
+<a name="section-13"></a>
+## 13. 실제 `.deb` Package 파일은 어디에 저장되는가
 
 APT가 실제 패키지를 다운로드하면 환경과 설정에 따라 캐시로:
 
@@ -433,7 +446,8 @@ APT가 실제 패키지를 다운로드하면 환경과 설정에 따라 캐시�
 
 ---
 
-# 14. `apt update` 후 `apt policy`가 달라질 수 있는 이유
+<a name="section-14"></a>
+## 14. `apt update` 후 `apt policy`가 달라질 수 있는 이유
 
 예를 들어 로컬 Index에는:
 
@@ -475,7 +489,8 @@ Candidate: 1.26
 
 ---
 
-# 15. `apt install`과 연결
+<a name="section-15"></a>
+## 15. `apt install`과 연결
 
 ```bash
 sudo apt install nginx
@@ -511,7 +526,8 @@ apt install
 
 ---
 
-# 16. APT 관련 주요 디렉터리
+<a name="section-16"></a>
+## 16. APT 관련 주요 디렉터리
 
 ```text
 /etc/apt/
@@ -532,7 +548,7 @@ apt install
 
 ---
 
-# 17. 외부 Repository
+## 17. 외부 Repository
 
 Ubuntu 공식 Repository 외에 Vendor가 별도 Repository를 제공할 수 있다.
 
@@ -559,7 +575,7 @@ apt install
 
 ---
 
-# 18. 외부 Repository가 왜 위험할 수 있는가
+## 18. 외부 Repository가 왜 위험할 수 있는가
 
 Repository를 추가한다는 것은 단순히 URL 하나를 추가하는 일이 아니다.
 
@@ -583,7 +599,7 @@ Repository URL이 정확한가?
 
 ---
 
-# 19. `apt update`가 Root 권한을 요구하는 이유
+## 19. `apt update`가 Root 권한을 요구하는 이유
 
 ```bash
 sudo apt update
@@ -603,7 +619,7 @@ sudo apt update
 
 ---
 
-# 20. `apt update`와 네트워크
+## 20. `apt update`와 네트워크
 
 `apt update`는 원격 Repository에 접속하므로 기본적으로 네트워크 연결이 필요하다.
 
@@ -627,7 +643,7 @@ apt list --installed
 
 ---
 
-# 21. `apt update` 실패 원인
+## 21. `apt update` 실패 원인
 
 대표 원인:
 
@@ -644,16 +660,16 @@ Repository Server 장애
 
 ---
 
-# 22. 🔧 Troubleshooting
+## 22. 🔧 Troubleshooting
 
-## 증상
+### 증상
 
 ```text
 sudo apt update
 → Err 발생
 ```
 
-## 접근
+### 접근
 
 ```text
 1. 어떤 Repository에서 실패했는지 확인
@@ -684,7 +700,7 @@ NO_PUBKEY / Signature Error
 
 ---
 
-# 23. 💼 실무 운영 관점
+## 23. 💼 실무 운영 관점
 
 Package Repository 문제도 기존 Troubleshooting 원칙과 동일하다.
 
@@ -725,7 +741,7 @@ apt update 실패
 
 ---
 
-# 24. 🧪 Day 7-2 관찰 실습
+## 24. 🧪 Day 7-2 관찰 실습
 
 Repository 설정 확인:
 
@@ -770,7 +786,7 @@ sudo apt update
 apt policy openssh-client
 ```
 
-### 관찰 포인트
+#### 관찰 포인트
 
 ```text
 Repository URL
@@ -785,7 +801,7 @@ Installed / Candidate
 
 ---
 
-# 25. ✅ 핵심 정리
+## 25. ✅ 핵심 정리
 
 APT 구조:
 
@@ -849,7 +865,7 @@ apt install
 
 ---
 
-# 26. 🧠 복습 문제
+## 26. 🧠 복습 문제
 
 1. APT Repository 설정은 대표적으로 어느 경로에서 확인하는가?
 2. `sources.list`와 `sources.list.d/`의 차이는 무엇인가?
@@ -869,7 +885,7 @@ apt install
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 **Day 7-3 — 실제 Package 설치/삭제와 dpkg 상태 확인**
 

@@ -20,22 +20,22 @@
 
 ## 📚 목차
 
-1. Program / Process / Service / Daemon
-2. systemd가 필요한 이유
-3. PID 1과 systemd
-4. Unit과 `.service`
-5. oneshot service
-6. Service 상태와 lifecycle
-7. `systemctl` 기본 구조
-8. 주요 `systemctl` 명령
-9. `systemctl status` 출력 해석
-10. cgroup과 `system.slice`
-11. 실제 Ubuntu 실습 — SSH 서비스 관찰
-12. 헷갈리기 쉬운 부분
-13. Troubleshooting 관점
-14. 실무 포인트
-15. 핵심 정리
-16. 복습 문제
+1. [Program / Process / Service / Daemon](#section-1)
+2. [systemd가 필요한 이유](#section-2)
+3. [PID 1과 systemd](#section-3)
+4. [Unit과 `.service`](#section-4)
+5. [oneshot service](#section-5)
+6. [Service 상태와 lifecycle](#section-6)
+7. [`systemctl` 기본 구조](#section-7)
+8. [주요 `systemctl` 명령](#section-8)
+9. [`systemctl status` 출력 해석](#section-9)
+10. [cgroup과 `system.slice`](#section-10)
+11. [실제 Ubuntu 실습 — SSH 서비스 관찰](#section-11)
+12. [헷갈리기 쉬운 부분](#section-12)
+13. [Troubleshooting 관점](#section-13)
+14. [실무 포인트](#section-14)
+15. [핵심 정리](#section-15)
+16. [복습 문제](#section-16)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -57,11 +57,12 @@
 
 ---
 
-# 1. Program / Process / Service / Daemon
+<a name="section-1"></a>
+## 1. Program / Process / Service / Daemon
 
-## Program
+### Program
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **Program은 디스크에 저장된 실행 코드다.**
 
@@ -81,9 +82,9 @@ Program
 Process
 ```
 
-## Process
+### Process
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **Process는 실행 중인 프로그램의 실행 문맥(execution context)이다.**
 
@@ -101,9 +102,9 @@ CPU Scheduling 정보
 
 따라서 Process를 단순히 "메모리에 올라간 프로그램"이라고만 정의하면 부족하다.
 
-## Service
+### Service
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **Service는 시스템이 지속적으로 제공해야 하는 기능을 운영 관점에서 관리하는 단위다.**
 
@@ -132,9 +133,9 @@ Service → 기능/운영 단위
 Process → Kernel 실행 단위
 ```
 
-## Daemon
+### Daemon
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **Daemon은 보통 백그라운드에서 장시간 실행되면서 시스템이나 사용자에게 기능을 제공하는 Process다.**
 
@@ -149,7 +150,7 @@ mysqld
 
 이름 끝에 `d`가 붙는 경우가 많지만 반드시 그런 것은 아니다.
 
-### Service와 Daemon 차이
+#### Service와 Daemon 차이
 
 ```text
 Daemon  → Process 관점
@@ -165,7 +166,8 @@ ssh.service → systemd가 관리하는 service unit
 
 ---
 
-# 2. systemd가 필요한 이유
+<a name="section-2"></a>
+## 2. systemd가 필요한 이유
 
 서버에서 프로그램을 단순히 직접 실행하는 것만으로는 운영이 어렵다.
 
@@ -199,11 +201,12 @@ web server
 
 ---
 
-# 3. PID 1과 systemd
+<a name="section-3"></a>
+## 3. PID 1과 systemd
 
-## systemd란?
+### systemd란?
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **systemd는 Linux 부팅 이후 여러 시스템 리소스와 서비스를 관리하는 init system이자 service manager다.**
 
@@ -225,7 +228,7 @@ services / user space
 
 Kernel이 초기화된 뒤 최초의 user-space process를 시작하는데 Ubuntu에서는 일반적으로 systemd가 PID 1이 된다.
 
-## PID 1이 특별한 이유
+### PID 1이 특별한 이유
 
 systemd는 다음과 같은 역할을 담당한다.
 
@@ -240,7 +243,7 @@ shutdown orchestration
 
 > systemd는 Kernel이 아니다. **systemd도 user-space Process**이며 Kernel에게 Process 생성과 제어를 요청한다.
 
-## Kernel과 systemd 역할 비교
+### Kernel과 systemd 역할 비교
 
 | 구분 | Kernel | systemd |
 |---|---|---|
@@ -260,11 +263,12 @@ systemd → Process를 Service/Unit이라는 운영 단위로 관리
 
 ---
 
-# 4. Unit과 `.service`
+<a name="section-4"></a>
+## 4. Unit과 `.service`
 
-## Unit
+### Unit
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **Unit은 systemd가 관리하는 객체의 기본 단위다.**
 
@@ -281,7 +285,7 @@ systemd는 서비스만 관리하지 않는다.
 
 현재 Day 6에서는 `.service`에 집중한다.
 
-## `.service`
+### `.service`
 
 `.service` Unit은 해당 서비스를 systemd가 **어떻게 관리할지 정의**한다.
 
@@ -319,9 +323,10 @@ Kernel이 Process 관리
 
 ---
 
-# 5. oneshot service
+<a name="section-5"></a>
+## 5. oneshot service
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`Type=oneshot`은 한 번 정해진 작업을 실행한 뒤 Process가 종료되는 systemd 서비스 실행 방식이다.**
 
@@ -337,7 +342,7 @@ Kernel이 Process 관리
 마운트 준비 작업
 ```
 
-## 일반 장기 실행 서비스와 비교
+### 일반 장기 실행 서비스와 비교
 
 일반 장기 실행 서비스:
 
@@ -363,7 +368,7 @@ systemd
 Process 종료
 ```
 
-## Unit 예시
+### Unit 예시
 
 ```ini
 [Service]
@@ -394,9 +399,10 @@ active (exited)
 
 ---
 
-# 6. Service 상태와 Lifecycle
+<a name="section-6"></a>
+## 6. Service 상태와 Lifecycle
 
-## `active`와 `enabled`
+### `active`와 `enabled`
 
 둘은 완전히 다른 축이다.
 
@@ -414,7 +420,7 @@ enabled → 부팅/target 진입 시 자동 활성화 설정
 | inactive | enabled | 지금은 꺼져 있지만 자동 시작 설정은 있음 |
 | inactive | disabled | 현재도 꺼져 있고 자동 시작도 없음 |
 
-## start / stop과 enable / disable
+### start / stop과 enable / disable
 
 ```text
 start   → 지금 시작
@@ -426,7 +432,7 @@ disable → 자동 시작 해제
 
 따라서 `stop`했다고 다음 부팅에도 꺼져 있는 것은 아니며, `enable`했다고 지금 바로 실행되는 것도 아니다.
 
-## restart와 reload
+### restart와 reload
 
 ```text
 restart → 서비스를 다시 시작
@@ -437,9 +443,10 @@ reload  → 서비스가 지원할 경우 Process를 완전히 내리지 않고 
 
 ---
 
-# 7. `systemctl` 기본 구조
+<a name="section-7"></a>
+## 7. `systemctl` 기본 구조
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`systemctl`은 systemd가 관리하는 Unit의 상태를 확인하고 제어하는 명령어다.**
 
@@ -488,9 +495,10 @@ systemctl status ssh.service
 
 ---
 
-# 8. 주요 `systemctl` 명령
+<a name="section-8"></a>
+## 8. 주요 `systemctl` 명령
 
-## 상태 조회
+### 상태 조회
 
 ```bash
 systemctl status ssh
@@ -498,11 +506,11 @@ systemctl is-active ssh
 systemctl is-enabled ssh
 ```
 
-### `status`
+#### `status`
 
 상세 상태, 대표 Process, 자원 사용량, 최근 로그를 함께 보여준다.
 
-### `is-active`
+#### `is-active`
 
 현재 Unit 활성 상태를 짧게 출력한다.
 
@@ -514,7 +522,7 @@ failed
 
 사람이 빠르게 확인하기도 좋지만 **Exit Status를 제공하므로 스크립트 조건 판단에도 유용**하다.
 
-### `is-enabled`
+#### `is-enabled`
 
 자동 활성화 상태를 확인한다.
 
@@ -527,7 +535,7 @@ static
 masked
 ```
 
-## `static`
+### `static`
 
 **직접 enable할 수 없는 Unit**이다. 보통 다른 Unit의 의존성 등으로 필요할 때 활성화된다.
 
@@ -535,7 +543,7 @@ masked
 static ≠ disabled
 ```
 
-## `masked`
+### `masked`
 
 **시작 자체를 강제로 막은 Unit 상태**다.
 
@@ -544,7 +552,7 @@ disabled → 자동 시작만 해제, 수동 start 가능
 masked   → 수동 start도 막음
 ```
 
-## 실행 상태 변경
+### 실행 상태 변경
 
 ```bash
 sudo systemctl start nginx
@@ -553,7 +561,7 @@ sudo systemctl restart nginx
 sudo systemctl reload nginx
 ```
 
-## 자동 시작 설정
+### 자동 시작 설정
 
 ```bash
 sudo systemctl enable nginx
@@ -574,7 +582,8 @@ disable --now = disable + stop
 
 ---
 
-# 9. `systemctl status` 출력 해석
+<a name="section-9"></a>
+## 9. `systemctl status` 출력 해석
 
 예시 형태:
 
@@ -590,7 +599,7 @@ disable --now = disable + stop
              └─1040 "sshd: /usr/sbin/sshd -D ..."
 ```
 
-## `Loaded`
+### `Loaded`
 
 ```text
 Loaded: loaded (...)
@@ -608,11 +617,11 @@ loaded ≠ running
 /usr/lib/systemd/system/ssh.service
 ```
 
-## `enabled`
+### `enabled`
 
 현재 자동 시작 설정 상태다. 현재 실행 여부와는 별개다.
 
-## `preset: enabled`
+### `preset: enabled`
 
 배포판이나 패키지가 제공하는 기본 권장 정책이다.
 
@@ -624,7 +633,7 @@ disabled; preset: enabled
 
 이라면 현재 관리자가 disable했지만 제공자의 기본 정책은 enabled라는 의미다.
 
-## `Active`
+### `Active`
 
 ```text
 Active: active (running) since ...
@@ -636,7 +645,7 @@ Active: active (running) since ...
 
 장애 시점과 `since` 시간이 가까우면 서비스가 장애 직전/직후 재시작됐는지 추적하는 단서가 된다.
 
-## `Main PID`
+### `Main PID`
 
 ```text
 Main PID: 1040 (sshd)
@@ -646,7 +655,7 @@ systemd가 해당 서비스의 대표 Process로 추적하는 PID다.
 
 > `Main PID`는 서비스에 속한 **유일한 Process**라는 뜻이 아니다.
 
-## `Tasks`
+### `Tasks`
 
 ```text
 Tasks: 1 (limit: 1688)
@@ -654,7 +663,7 @@ Tasks: 1 (limit: 1688)
 
 해당 Unit의 cgroup 안에 속한 task 수를 나타낸다. Linux 내부에서는 thread도 task로 다루므로 단순히 "Process 개수"라고 외우면 안 된다.
 
-## `Memory`
+### `Memory`
 
 ```text
 Memory: 7.9M (peak: 9.7M)
@@ -663,7 +672,7 @@ Memory: 7.9M (peak: 9.7M)
 - 현재 Unit 메모리 사용량: 약 7.9 MiB
 - 이번 실행에서 기록한 peak: 약 9.7 MiB
 
-## `CPU`
+### `CPU`
 
 ```text
 CPU: 131ms
@@ -675,7 +684,7 @@ CPU: 131ms
 131 ms = 0.131초
 ```
 
-## `CGroup`
+### `CGroup`
 
 ```text
 CGroup: /system.slice/ssh.service
@@ -686,11 +695,12 @@ CGroup: /system.slice/ssh.service
 
 ---
 
-# 10. cgroup과 `system.slice`
+<a name="section-10"></a>
+## 10. cgroup과 `system.slice`
 
-## cgroup
+### cgroup
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **cgroup(control group)은 Linux Kernel이 Process들을 그룹으로 묶어 자원 사용을 추적하거나 제한할 수 있게 하는 기능이다.**
 
@@ -711,7 +721,7 @@ Tasks
 서비스에 속한 Process 묶음
 ```
 
-## `system.slice`
+### `system.slice`
 
 systemd의 대표적인 slice:
 
@@ -725,11 +735,12 @@ machine.slice → VM/container 관련
 
 ---
 
-# 11. 🧪 실제 Ubuntu 실습 — SSH 서비스 관찰
+<a name="section-11"></a>
+## 11. 🧪 실제 Ubuntu 실습 — SSH 서비스 관찰
 
 실습 환경은 SSH로 접속 중이므로 **처음부터 `stop ssh`나 `restart ssh`를 실행하지 않고 조회만 했다.** 원격 관리 서비스 자체를 실습 중단 대상으로 삼는 것은 위험할 수 있기 때문이다.
 
-## 11-1. PID 1 확인
+### 11-1. PID 1 확인
 
 실행:
 
@@ -737,7 +748,7 @@ machine.slice → VM/container 관련
 ps -p 1 -o pid,comm,args
 ```
 
-### 옵션과 출력 항목
+#### 옵션과 출력 항목
 
 ```text
 -p 1
@@ -763,7 +774,7 @@ PID COMMAND         COMMAND
   1 systemd         /usr/lib/systemd/systemd --switched-root --system --deserialize=51
 ```
 
-### 해석
+#### 해석
 
 ```text
 PID 1 = systemd
@@ -775,7 +786,7 @@ Ubuntu가 systemd를 init system/service manager로 사용하고 있음을 실�
 
 ---
 
-## 11-2. SSH 서비스 상세 상태 확인
+### 11-2. SSH 서비스 상세 상태 확인
 
 실행:
 
@@ -813,7 +824,7 @@ Sep 08 04:11:06 ubuntu-server sshd-session[1221]: Accepted password for linuxuse
 Sep 08 04:11:06 ubuntu-server sshd-session[1221]: pam_unix(sshd:session): session opened for user linuxuser(uid=1000)
 ```
 
-### 전체 정상 흐름
+#### 전체 정상 흐름
 
 ```text
 Unit 정의 인식
@@ -829,7 +840,7 @@ Unit 정의 인식
 
 ---
 
-## 11-3. `Invocation`
+### 11-3. `Invocation`
 
 ```text
 Invocation: 4c6521a867084e1faf441e6f9b09c294
@@ -848,7 +859,7 @@ Invocation ID
 
 ---
 
-## 11-4. `TriggeredBy: ssh.socket`
+### 11-4. `TriggeredBy: ssh.socket`
 
 ```text
 TriggeredBy: ● ssh.socket
@@ -870,7 +881,7 @@ ssh.socket
 
 ---
 
-## 11-5. `ExecStartPre`
+### 11-5. `ExecStartPre`
 
 ```text
 Process: 1010 ExecStartPre=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
@@ -910,7 +921,7 @@ status=0/SUCCESS
 
 ---
 
-## 11-6. IPv4와 IPv6 Listen
+### 11-6. IPv4와 IPv6 Listen
 
 ```text
 Server listening on 0.0.0.0 port 22.
@@ -928,7 +939,7 @@ Server listening on :: port 22.
 
 ---
 
-## 11-7. 실제 로그인 성공 로그
+### 11-7. 실제 로그인 성공 로그
 
 ```text
 Accepted password for linuxuser from 10.0.2.2 port 62753 ssh2
@@ -948,7 +959,7 @@ VirtualBox NAT 환경에서 Host 측 연결이 Guest SSH 서비스로 정상 전
 
 ---
 
-## 11-8. `is-active`, `is-enabled`
+### 11-8. `is-active`, `is-enabled`
 
 실행:
 
@@ -979,7 +990,7 @@ enabled → 자동 시작 설정 존재
 
 ---
 
-## 11-9. Exit Status
+### 11-9. Exit Status
 
 실행:
 
@@ -1007,9 +1018,10 @@ Bash의 `$?`는 **바로 직전에 실행한 명령의 Exit Status**를 저장�
 
 ---
 
-# 12. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-12"></a>
+## 12. ⚠️ 헷갈리기 쉬운 부분
 
-## `Loaded`와 `Active`
+### `Loaded`와 `Active`
 
 > ⚠️ 처음에는 `Loaded: loaded`가 서비스 실행 중이라는 뜻처럼 보일 수 있다. 실제로는 **Unit 정의가 systemd에 인식됐다는 뜻**이고 현재 실행 여부는 `Active`에서 확인한다.
 
@@ -1018,7 +1030,7 @@ Loaded → Unit 정의 인식
 Active → 현재 Unit 상태
 ```
 
-## `active`와 `enabled`
+### `active`와 `enabled`
 
 > ⚠️ `enabled`가 현재 서비스가 실행 중이라는 뜻은 아니다.
 
@@ -1027,40 +1039,41 @@ active  → 현재 상태
 enabled → 자동 시작 정책
 ```
 
-## `Main PID`
+### `Main PID`
 
 > ⚠️ Main PID는 해당 서비스에서 유일한 Process라는 뜻이 아니다. 여러 Process를 포함하는 Service에서도 대표 Process를 하나 표시할 수 있다.
 
-## `Tasks`
+### `Tasks`
 
 > ⚠️ `Tasks`를 단순 Process 개수와 완전히 동일하게 보면 안 된다. Linux의 task 개념에는 thread도 포함될 수 있다.
 
-## `CPU: 131ms`
+### `CPU: 131ms`
 
 > ⚠️ 현재 CPU 사용률이 아니다. 해당 Unit이 사용한 누적 CPU 시간 계열 정보다.
 
-## `Type=oneshot`
+### `Type=oneshot`
 
 > ⚠️ `Type=oneshot`이라고 무조건 `active (exited)`가 되는 것은 아니다. `RemainAfterExit=yes`가 있을 때 Process 종료 후에도 active 상태를 유지할 수 있다.
 
-## `restart`와 `reload`
+### `restart`와 `reload`
 
 > ⚠️ 둘 다 설정 반영처럼 보일 수 있지만 의미가 다르다. `restart`는 Process 중단/재생성을 일으킬 수 있고, `reload`는 서비스가 지원할 경우 Process를 유지하며 설정 재적용을 시도한다.
 
-## `disabled`와 `masked`
+### `disabled`와 `masked`
 
 ```text
 disabled → 자동 시작 연결 없음, 수동 start 가능
 masked   → 시작 자체를 막음
 ```
 
-## `$?`
+### `$?`
 
 > ⚠️ `$?`는 원하는 과거 명령의 결과를 기억하는 변수가 아니라 **직전 명령 하나의 Exit Status**다.
 
 ---
 
-# 13. 🔧 Troubleshooting 관점
+<a name="section-13"></a>
+## 13. 🔧 Troubleshooting 관점
 
 현재는 SSH 서비스가 정상이라 장애를 만들지 않았다. 하지만 실제 서비스 장애에서는 다음 흐름으로 접근한다.
 
@@ -1090,7 +1103,7 @@ Config 확인
 실제 기능 검증
 ```
 
-## 예: `Active: failed`
+### 예: `Active: failed`
 
 단순히 "서비스가 죽었다"로 끝내지 않는다.
 
@@ -1114,9 +1127,10 @@ ExecStartPre에서 실패했는가?
 
 ---
 
-# 14. 💼 실무 포인트
+<a name="section-14"></a>
+## 14. 💼 실무 포인트
 
-## 관리되는 서비스는 raw `kill`보다 `systemctl`을 우선 고려
+### 관리되는 서비스는 raw `kill`보다 `systemctl`을 우선 고려
 
 특정 PID에 직접 `kill`을 보내면 Process만 종료된다. systemd가 해당 Service를 관리하고 있고 `Restart=` 정책이 있다면 다시 시작될 수도 있다.
 
@@ -1130,7 +1144,7 @@ systemctl stop UNIT
 
 운영 중인 systemd Service는 기본적으로 Service Manager를 통해 제어하는 이유다.
 
-## SSH를 sole management path로 사용 중이면 재시작에 주의
+### SSH를 sole management path로 사용 중이면 재시작에 주의
 
 현재 실습은 SSH로 원격 접속 중이다. 따라서 학습 초반에는 다음을 무작정 실행하지 않았다.
 
@@ -1153,7 +1167,7 @@ sudo systemctl restart ssh
 
 순서가 안전하다.
 
-## `active`는 최종 성공 조건이 아니다
+### `active`는 최종 성공 조건이 아니다
 
 서비스가 `active`여도 실제 사용자가 기능을 사용하지 못할 수 있다.
 
@@ -1179,7 +1193,7 @@ Unit 상태
 
 까지 이어져야 한다.
 
-## 시간대도 로그 분석의 일부
+### 시간대도 로그 분석의 일부
 
 이번 `systemctl status`의 `since` 시각은 UTC로 표시됐다.
 
@@ -1192,7 +1206,8 @@ Unit 상태
 
 ---
 
-# 15. ✅ 핵심 정리
+<a name="section-15"></a>
+## 15. ✅ 핵심 정리
 
 ```text
 Program
@@ -1258,7 +1273,8 @@ linuxuser 인증 성공
 
 ---
 
-# 16. 🧠 복습 문제
+<a name="section-16"></a>
+## 16. 🧠 복습 문제
 
 1. Program과 Process는 정확히 어떻게 다른가?
 2. Service와 Daemon을 같은 말로 보면 안 되는 이유는 무엇인가?
@@ -1279,7 +1295,7 @@ linuxuser 인증 성공
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 다음은 **`journalctl`을 이용한 systemd journal 로그 조회**로 이어진다.
 

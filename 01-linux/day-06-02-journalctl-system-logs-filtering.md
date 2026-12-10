@@ -17,23 +17,23 @@
 
 ## 📚 목차
 
-1. systemd journal이란?
-2. 왜 journal이 필요한가?
-3. `systemd-journald`란?
-4. `journalctl`이란?
-5. `systemctl`과 `journalctl` 비교
-6. journal 로그의 수집 구조
-7. 구조화된 로그와 Metadata
-8. `journalctl` 주요 옵션
-9. Boot 기준 로그 조회
-10. Volatile / Persistent Journal
-11. Log Priority
-12. 로그 한 줄 읽는 법
-13. Troubleshooting에서의 사용 흐름
-14. 헷갈리기 쉬운 부분
-15. 실무 포인트
-16. 핵심 정리
-17. 복습 문제
+1. [systemd journal이란?](#section-1)
+2. [왜 journal이 필요한가?](#section-2)
+3. [`systemd-journald`란?](#section-3)
+4. [`journalctl`이란?](#section-4)
+5. [`systemctl`과 `journalctl` 비교](#section-5)
+6. [journal 로그의 수집 구조](#section-6)
+7. [구조화된 로그와 Metadata](#section-7)
+8. [`journalctl` 주요 옵션](#section-8)
+9. [Boot 기준 로그 조회](#section-9)
+10. [Volatile / Persistent Journal](#section-10)
+11. [Log Priority](#section-11)
+12. [로그 한 줄 읽는 법](#section-12)
+13. [Troubleshooting에서의 사용 흐름](#section-13)
+14. [헷갈리기 쉬운 부분](#section-14)
+15. [실무 포인트](#section-15)
+16. [핵심 정리](#section-16)
+17. [복습 문제](#section-17)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -52,9 +52,10 @@
 
 ---
 
-# 1. systemd journal이란?
+<a name="section-1"></a>
+## 1. systemd journal이란?
 
-## 한 줄 정의
+### 한 줄 정의
 
 **systemd journal은 systemd 환경에서 다양한 시스템·서비스 로그를 수집하고 저장한 로그 데이터 집합이다.**
 
@@ -84,7 +85,8 @@ journalctl로 조회
 
 ---
 
-# 2. 왜 journal이 필요한가?
+<a name="section-2"></a>
+## 2. 왜 journal이 필요한가?
 
 Linux 시스템에는 로그가 여러 위치에 존재할 수 있다.
 
@@ -119,9 +121,10 @@ Linux 시스템에는 로그가 여러 위치에 존재할 수 있다.
 
 ---
 
-# 3. `systemd-journald`란?
+<a name="section-3"></a>
+## 3. `systemd-journald`란?
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`systemd-journald`는 시스템에서 발생하는 여러 로그를 수집하고 journal에 기록하는 daemon이다.**
 
@@ -145,9 +148,10 @@ journalctl       → 조회
 
 ---
 
-# 4. `journalctl`이란?
+<a name="section-4"></a>
+## 4. `journalctl`이란?
 
-## 한 줄 정의
+### 한 줄 정의
 
 **`journalctl`은 systemd journal에 저장된 로그를 조회하고 필터링하는 명령어다.**
 
@@ -169,7 +173,8 @@ journalctl
 
 ---
 
-# 5. `systemctl`과 `journalctl` 비교
+<a name="section-5"></a>
+## 5. `systemctl`과 `journalctl` 비교
 
 두 명령은 서로 관련 있지만 목적이 다르다.
 
@@ -213,7 +218,8 @@ systemctl status
 
 ---
 
-# 6. journal 로그의 수집 구조
+<a name="section-6"></a>
+## 6. journal 로그의 수집 구조
 
 개념을 단순화하면 다음과 같다.
 
@@ -236,7 +242,8 @@ Kernel 메시지 등도 journal에서 조회할 수 있다. 다만 모든 애플
 
 ---
 
-# 7. 구조화된 로그와 Metadata
+<a name="section-7"></a>
+## 7. 구조화된 로그와 Metadata
 
 journal의 중요한 특징 중 하나는 로그 메시지뿐 아니라 여러 **metadata**를 함께 관리할 수 있다는 점이다.
 
@@ -277,9 +284,10 @@ Priority는 무엇인가?
 
 ---
 
-# 8. `journalctl` 주요 옵션
+<a name="section-8"></a>
+## 8. `journalctl` 주요 옵션
 
-## 8-1. `-u` — Unit 선택
+### 8-1. `-u` — Unit 선택
 
 ```bash
 journalctl -u ssh
@@ -299,7 +307,7 @@ ssh.service 관련 로그
 
 ---
 
-## 8-2. `-n` — 최근 로그 개수 제한
+### 8-2. `-n` — 최근 로그 개수 제한
 
 ```bash
 journalctl -u ssh -n 20
@@ -317,7 +325,7 @@ journalctl -u ssh -n 20
 
 ---
 
-## 8-3. `--no-pager` — Pager 사용하지 않기
+### 8-3. `--no-pager` — Pager 사용하지 않기
 
 ```bash
 journalctl -u ssh -n 20 --no-pager
@@ -337,7 +345,7 @@ journalctl -u ssh -n 20 --no-pager
 
 ---
 
-## 8-4. `-f` — Follow
+### 8-4. `-f` — Follow
 
 ```bash
 journalctl -u ssh -f
@@ -370,7 +378,7 @@ Terminal A
 
 ---
 
-## 8-5. `--since` — 시작 시간 지정
+### 8-5. `--since` — 시작 시간 지정
 
 ```bash
 journalctl -u ssh --since "10 minutes ago"
@@ -396,7 +404,7 @@ journalctl -u ssh --since "2026-09-08 04:00:00"
 
 ---
 
-## 8-6. `--until` — 종료 시간 지정
+### 8-6. `--until` — 종료 시간 지정
 
 ```bash
 journalctl -u ssh --until "2026-09-08 04:20:00"
@@ -426,9 +434,10 @@ Unit 조건
 
 ---
 
-# 9. Boot 기준 로그 조회
+<a name="section-9"></a>
+## 9. Boot 기준 로그 조회
 
-## `-b`
+### `-b`
 
 ```bash
 journalctl -b
@@ -467,7 +476,7 @@ journalctl -u ssh -b
 
 즉 여러 필터 조건을 조합한 것이다.
 
-## 왜 Boot 기준이 중요한가?
+### 왜 Boot 기준이 중요한가?
 
 서버가 재부팅된 후 문제가 생겼다고 하자.
 
@@ -486,11 +495,12 @@ journalctl -b -1
 
 ---
 
-# 10. Volatile / Persistent Journal
+<a name="section-10"></a>
+## 10. Volatile / Persistent Journal
 
 journal이 항상 재부팅 후에도 남아 있는 것은 아니다.
 
-## Volatile Journal
+### Volatile Journal
 
 **휘발성 저장 방식**으로 런타임 파일시스템 영역에 저장된다.
 
@@ -502,7 +512,7 @@ journal이 항상 재부팅 후에도 남아 있는 것은 아니다.
 
 `/run`은 일반적으로 재부팅 시 새로 만들어지는 런타임 영역이므로 과거 로그가 유지되지 않을 수 있다.
 
-## Persistent Journal
+### Persistent Journal
 
 **디스크에 지속적으로 저장하는 방식**이다.
 
@@ -514,7 +524,7 @@ journal이 항상 재부팅 후에도 남아 있는 것은 아니다.
 
 이 경우 설정과 보존 정책이 허용하는 범위에서 재부팅 전 로그도 남길 수 있다.
 
-### 중요한 결론
+#### 중요한 결론
 
 ```text
 journalctl -b -1
@@ -531,7 +541,8 @@ journalctl -b -1
 
 ---
 
-# 11. Log Priority
+<a name="section-11"></a>
+## 11. Log Priority
 
 Linux/syslog 계열 로그에는 심각도를 나타내는 **Priority / Severity Level**이 있다.
 
@@ -571,7 +582,8 @@ journalctl -p err
 
 ---
 
-# 12. 로그 한 줄 읽는 법
+<a name="section-12"></a>
+## 12. 로그 한 줄 읽는 법
 
 이전에 SSH status에서 본 예:
 
@@ -593,7 +605,8 @@ Sep 08 04:10:55 ubuntu-server sshd[1040]: Server listening on 0.0.0.0 port 22.
 
 ---
 
-# 13. 🔧 Troubleshooting에서의 사용 흐름
+<a name="section-13"></a>
+## 13. 🔧 Troubleshooting에서의 사용 흐름
 
 서비스 장애를 만났을 때 처음부터 전체 로그를 무작정 읽지 않는다.
 
@@ -628,7 +641,7 @@ Config / Permission / Port / Process 확인
 
 핵심은 **필터를 많이 쓰는 것 자체가 목적이 아니라, 장애 범위를 논리적으로 좁히는 것**이다.
 
-### 가설별 로그 단서 예
+#### 가설별 로그 단서 예
 
 ```text
 설정 문법 오류
@@ -651,9 +664,10 @@ Config / Permission / Port / Process 확인
 
 ---
 
-# 14. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-14"></a>
+## 14. ⚠️ 헷갈리기 쉬운 부분
 
-## journal과 `journalctl`
+### journal과 `journalctl`
 
 > ⚠️ 처음에는 둘을 같은 것으로 생각하기 쉽다. **journal은 저장된 로그 체계/데이터이고, `journalctl`은 그것을 조회하는 명령어**다.
 
@@ -662,7 +676,7 @@ journal    → 로그 데이터
 journalctl → 조회 도구
 ```
 
-## `systemd-journald`와 `journalctl`
+### `systemd-journald`와 `journalctl`
 
 ```text
 systemd-journald → 로그 수집 daemon
@@ -671,31 +685,32 @@ journalctl       → 로그 조회 도구
 
 둘은 역할이 다르다.
 
-## `systemctl status`와 `journalctl`
+### `systemctl status`와 `journalctl`
 
 > ⚠️ `systemctl status` 아래에 로그가 보인다고 해서 전체 journal을 보여주는 것은 아니다. 상태 확인을 돕기 위한 최근 로그 일부가 표시되는 것이다.
 
-## `-f`
+### `-f`
 
 > ⚠️ `-f`는 기존 로그를 한 번 출력하고 끝내는 옵션이 아니라 **새 로그를 계속 Follow**한다. 종료하려면 일반적으로 `Ctrl+C`를 사용한다.
 
-## `-b -1`
+### `-b -1`
 
 > ⚠️ 이전 Boot를 선택하는 방법이지 과거 로그를 만들어내는 명령이 아니다. 이전 Boot journal이 보존되어 있지 않으면 조회할 데이터가 없다.
 
-## Journal 저장 방식
+### Journal 저장 방식
 
 > ⚠️ systemd journal은 단순 `.log` 텍스트 파일 하나로만 저장되는 구조가 아니다. 구조화된 journal 형식을 사용하므로 일반적으로 `journalctl`로 조회한다.
 
-## Priority 숫자
+### Priority 숫자
 
 > ⚠️ 숫자가 클수록 심각한 것이 아니다. **0이 가장 심각하고 7이 debug**다.
 
 ---
 
-# 15. 💼 실무 포인트
+<a name="section-15"></a>
+## 15. 💼 실무 포인트
 
-## 1. 로그는 시간 범위를 먼저 맞춘다
+### 1. 로그는 시간 범위를 먼저 맞춘다
 
 사용자 신고 시각과 서버 로그의 timezone이 다르면 엉뚱한 구간을 분석할 수 있다. 이전 SSH 실습에서 서버가 UTC를 사용하고 있었으므로 장애 시각을 비교할 때 timezone 확인이 중요하다.
 
@@ -709,7 +724,7 @@ journalctl       → 로그 조회 도구
 --since / --until 범위 설정
 ```
 
-## 2. 전체 로그보다 범위를 좁혀 본다
+### 2. 전체 로그보다 범위를 좁혀 본다
 
 ```text
 전체 시스템 로그
@@ -721,7 +736,7 @@ journalctl       → 로그 조회 도구
 
 처럼 범위를 좁혀야 중요한 단서를 찾기 쉽다.
 
-## 3. 로그만 보고 장애 해결 완료라고 하지 않는다
+### 3. 로그만 보고 장애 해결 완료라고 하지 않는다
 
 예를 들어 로그에 `Started`가 있어도 실제 서비스 기능이 정상이라는 보장은 없다.
 
@@ -735,13 +750,14 @@ journalctl       → 로그 조회 도구
 
 까지 검증한다.
 
-## 4. 재부팅 전 로그 보존 정책도 운영 요소다
+### 4. 재부팅 전 로그 보존 정책도 운영 요소다
 
 장애 후 서버가 재부팅되었는데 journal이 volatile이었다면 중요한 원인 로그가 사라질 수 있다. 운영 환경에서는 로그 보존 기간, 저장 위치, 용량 정책, 중앙 로그 수집까지 별도로 설계하는 이유다.
 
 ---
 
-# 16. ✅ 핵심 정리
+<a name="section-16"></a>
+## 16. ✅ 핵심 정리
 
 ```text
 systemd-journald
@@ -798,7 +814,8 @@ journalctl -u SERVICE -n 50
 
 ---
 
-# 17. 🧠 복습 문제
+<a name="section-17"></a>
+## 17. 🧠 복습 문제
 
 1. systemd journal과 `journalctl`은 어떻게 다른가?
 2. `systemd-journald`는 Service / Daemon 관점에서 어떤 역할을 하는가?
@@ -817,7 +834,7 @@ journalctl -u SERVICE -n 50
 
 ---
 
-## 다음 실습
+### 다음 실습
 
 개념 학습 후 실제 Ubuntu Server에서 다음 명령으로 journal을 관찰한다.
 

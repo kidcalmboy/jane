@@ -22,24 +22,24 @@
 
 ## 📚 목차
 
-1. Process와 Job
-2. Kernel 관리와 Shell 관리
-3. Job ID와 PID
-4. Foreground / Background
-5. Terminal과 Signal
-6. `Ctrl+C`와 `Ctrl+Z`
-7. `jobs`
-8. `bg`
-9. `fg`
-10. `&`와 `bg`
-11. SIGHUP과 `nohup`
-12. Redirection 조합
-13. 실제 실습
-14. 헷갈리기 쉬운 부분
-15. Troubleshooting
-16. 실무 포인트
-17. 핵심 정리
-18. 복습 문제
+1. [Process와 Job](#section-1)
+2. [Kernel 관리와 Shell 관리](#section-2)
+3. [Job ID와 PID](#section-3)
+4. [Foreground / Background](#section-4)
+5. [Terminal과 Signal](#section-5)
+6. [`Ctrl+C`와 `Ctrl+Z`](#section-6)
+7. [`jobs`](#section-7)
+8. [`bg`](#section-8)
+9. [`fg`](#section-9)
+10. [`&`와 `bg`](#section-10)
+11. [SIGHUP과 `nohup`](#section-11)
+12. [Redirection 조합](#section-12)
+13. [실제 실습](#section-13)
+14. [헷갈리기 쉬운 부분](#section-14)
+15. [Troubleshooting](#section-15)
+16. [실무 포인트](#section-16)
+17. [핵심 정리](#section-17)
+18. [복습 문제](#section-18)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -57,6 +57,7 @@
 
 ---
 
+<a name="section-1"></a>
 ## 1. Process와 Job
 
 ### Process
@@ -102,6 +103,7 @@ sleep 900 &
 
 ---
 
+<a name="section-2"></a>
 ## 2. “Kernel이 관리”와 “Shell이 관리”는 무슨 뜻인가?
 
 ### Kernel이 Process를 관리
@@ -152,6 +154,7 @@ Job ID → 현재 Shell 범위
 
 ---
 
+<a name="section-3"></a>
 ## 3. Job ID와 PID
 
 Job ID는 보통:
@@ -201,6 +204,7 @@ ps/kill → PID 중심
 
 ---
 
+<a name="section-4"></a>
 ## 4. Foreground와 Background
 
 ### Foreground
@@ -227,6 +231,7 @@ sleep 900 &
 
 ---
 
+<a name="section-5"></a>
 ## 5. Terminal과 foreground process group
 
 Terminal에는 현재 foreground로 연결된 Process Group이 있다. 사용자가 `Ctrl+C`, `Ctrl+Z` 같은 키를 누르면 Terminal driver/Shell job control과 연결되어 해당 foreground group에 Signal이 전달된다.
@@ -243,6 +248,7 @@ Terminal
 
 ---
 
+<a name="section-6"></a>
 ## 6. `Ctrl+C`와 `Ctrl+Z`
 
 ### `Ctrl+C`
@@ -280,6 +286,7 @@ Ctrl+Z → 보통 일시 정지
 
 ---
 
+<a name="section-7"></a>
 ## 7. `jobs`
 
 ### 기본
@@ -333,6 +340,7 @@ Bash는 Job 목록에서 현재 기본 Job을 `+`, 그 다음 후보를 `-` 등�
 
 ---
 
+<a name="section-8"></a>
 ## 8. `bg`
 
 ### 한 줄 정의
@@ -355,6 +363,7 @@ Job 1 = Stopped
 
 ---
 
+<a name="section-9"></a>
 ## 9. `fg`
 
 ```bash
@@ -367,6 +376,7 @@ Job 1을 foreground로 가져온다. Stopped 상태였다면 resume하면서 for
 
 ---
 
+<a name="section-10"></a>
 ## 10. `&`와 `bg` 차이
 
 ### `&`
@@ -394,6 +404,7 @@ bg = stopped Job의 재개 방식
 
 ---
 
+<a name="section-11"></a>
 ## 11. SIGHUP과 `nohup`
 
 ### SIGHUP
@@ -423,6 +434,7 @@ nohup → SIGHUP 처리 관련
 
 ---
 
+<a name="section-12"></a>
 ## 12. `> app.log 2>&1 &` 해석
 
 ```bash
@@ -456,6 +468,7 @@ SIGHUP → command가 무시하도록 설정
 
 ---
 
+<a name="section-13"></a>
 ## 13. 🧪 실제 실습
 
 실제 실행:
@@ -528,6 +541,7 @@ fg %1
 
 ---
 
+<a name="section-14"></a>
 ## 14. ⚠️ 헷갈리기 쉬운 부분
 
 > ⚠️ Job과 Process는 같은 단어가 아니다. 하나의 Job이 Pipeline처럼 여러 Process로 구성될 수도 있다.
@@ -544,6 +558,7 @@ fg %1
 
 ---
 
+<a name="section-15"></a>
 ## 15. 🔧 Troubleshooting
 
 ### 상황
@@ -579,6 +594,7 @@ OS Process 관점이 필요한가? → ps/pgrep/top/kill
 
 ---
 
+<a name="section-16"></a>
 ## 16. 💼 실무 포인트
 
 Job Control은 SSH Terminal에서 임시 작업을 다룰 때 유용하다. 하지만 장기간 운영되어야 하는 Web/DB/Agent Process는 일반적으로:
@@ -617,6 +633,7 @@ systemd    → 운영 Service lifecycle 관리
 
 ---
 
+<a name="section-17"></a>
 ## 17. ✅ 핵심 정리
 
 - Process는 Kernel의 시스템 전체 실행 단위다.
@@ -632,6 +649,7 @@ systemd    → 운영 Service lifecycle 관리
 
 ---
 
+<a name="section-18"></a>
 ## 18. 🧠 복습 문제
 
 1. Process와 Job의 차이를 “누가 관리하는가” 관점에서 설명해보라.

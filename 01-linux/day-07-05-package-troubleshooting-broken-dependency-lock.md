@@ -23,28 +23,29 @@
 
 ## 📚 목차
 
-1. Package 장애 전체 분류
-2. apt와 dpkg의 역할 연결
-3. Broken Dependency
-4. `apt --fix-broken install`
-5. configure 단계와 중단 상태
-6. `dpkg --configure -a`
-7. 두 복구 명령의 차이
-8. apt/dpkg Lock
-9. Lock 장애 접근 순서
-10. Repository 문제
-11. Candidate 없음
-12. `dpkg --audit`
-13. Package Cache 정리
-14. 오류 문구별 1차 분류
-15. Troubleshooting Level 1~4
-16. 안전한 관찰 실습
-17. 핵심 정리
-18. 복습 문제
+1. [Package 장애 전체 분류](#section-1)
+2. [apt와 dpkg의 역할 연결](#section-2)
+3. [Broken Dependency](#section-3)
+4. [`apt --fix-broken install`](#section-4)
+5. [configure 단계와 중단 상태](#section-5)
+6. [`dpkg --configure -a`](#section-6)
+7. [두 복구 명령의 차이](#section-7)
+8. [apt/dpkg Lock](#section-8)
+9. [Lock 장애 접근 순서](#section-9)
+10. [Repository 문제](#section-10)
+11. [Candidate 없음](#section-11)
+12. [`dpkg --audit`](#section-12)
+13. [Package Cache 정리](#section-13)
+14. [오류 문구별 1차 분류](#section-14)
+15. [Troubleshooting Level 1~4](#section-15)
+16. [안전한 관찰 실습](#section-16)
+17. [핵심 정리](#section-17)
+18. [복습 문제](#section-18)
 
 ---
 
-# 1. Package 장애 전체 분류
+<a name="section-1"></a>
+## 1. Package 장애 전체 분류
 
 Package 장애는 먼저 유형을 나눠야 한다.
 
@@ -81,7 +82,8 @@ apt 오류
 
 ---
 
-# 2. apt와 dpkg의 역할 연결
+<a name="section-2"></a>
+## 2. apt와 dpkg의 역할 연결
 
 Day 7-1에서 배운 구조:
 
@@ -113,9 +115,10 @@ dpkg가 Package 처리
 
 ---
 
-# 3. Broken Dependency
+<a name="section-3"></a>
+## 3. Broken Dependency
 
-## 한 줄 정의
+### 한 줄 정의
 
 **현재 설치 상태가 어떤 Package가 요구하는 Dependency 조건을 만족하지 못하는 상태**다.
 
@@ -148,13 +151,14 @@ Repository에서 해당 Version을 제공하는가?
 
 ---
 
-# 4. `apt --fix-broken install`
+<a name="section-4"></a>
+## 4. `apt --fix-broken install`
 
 ```bash
 sudo apt --fix-broken install
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **깨진 Dependency 관계를 해결하기 위해 apt가 필요한 설치/제거 작업을 계산하고 복구를 시도하는 명령**이다.
 
@@ -184,7 +188,8 @@ sudo apt --fix-broken install --dry-run
 
 ---
 
-# 5. Package configure 단계
+<a name="section-5"></a>
+## 5. Package configure 단계
 
 Package 설치는 단순 파일 복사만이 아니다.
 
@@ -196,7 +201,7 @@ unpack
 configure
 ```
 
-## configure란?
+### configure란?
 
 **Unpack된 Package를 실제 사용 가능한 상태로 마무리 설정하는 단계**다.
 
@@ -222,7 +227,8 @@ Package configure 완료
 
 ---
 
-# 6. `dpkg --configure -a`
+<a name="section-6"></a>
+## 6. `dpkg --configure -a`
 
 ```bash
 sudo dpkg --configure -a
@@ -241,7 +247,7 @@ dpkg
 → all
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **Unpack은 되었지만 configure가 끝나지 않은 모든 Package의 설정 작업을 마무리하도록 dpkg에 요청한다.**
 
@@ -253,7 +259,8 @@ dpkg was interrupted
 
 ---
 
-# 7. `dpkg --configure -a` vs `apt --fix-broken install`
+<a name="section-7"></a>
+## 7. `dpkg --configure -a` vs `apt --fix-broken install`
 
 | 명령 | 주된 목적 |
 |---|---|
@@ -278,9 +285,10 @@ apt --fix-broken install
 
 ---
 
-# 8. apt/dpkg Lock
+<a name="section-8"></a>
+## 8. apt/dpkg Lock
 
-## 한 줄 정의
+### 한 줄 정의
 
 **여러 Package 관리 Process가 동시에 Package Database를 수정하지 못하도록 막는 잠금 장치**다.
 
@@ -310,7 +318,8 @@ Unable to acquire the dpkg frontend lock
 
 ---
 
-# 9. Lock 장애 접근 순서
+<a name="section-9"></a>
+## 9. Lock 장애 접근 순서
 
 가장 먼저 다른 Package Manager Process가 실제로 동작 중인지 확인한다.
 
@@ -346,7 +355,8 @@ Ubuntu에서는 `apt-daily`, `unattended-upgrades` 같은 작업이 Package 관�
 
 ---
 
-# 10. Lock 파일을 바로 삭제하면 안 되는 이유
+<a name="section-10"></a>
+## 10. Lock 파일을 바로 삭제하면 안 되는 이유
 
 인터넷 검색에서 다음과 비슷한 명령을 볼 수 있다.
 
@@ -376,7 +386,8 @@ Package Database 손상 가능
 
 ---
 
-# 11. Repository 문제
+<a name="section-11"></a>
+## 11. Repository 문제
 
 대표 메시지:
 
@@ -407,7 +418,8 @@ Broken Dependency와는 다른 문제다.
 
 ---
 
-# 12. `has no installation candidate`
+<a name="section-12"></a>
+## 12. `has no installation candidate`
 
 대표 메시지:
 
@@ -415,7 +427,7 @@ Broken Dependency와는 다른 문제다.
 Package ... has no installation candidate
 ```
 
-## 의미
+### 의미
 
 **현재 APT Package Index 기준으로 설치 후보인 Candidate를 찾을 수 없다는 뜻**이다.
 
@@ -443,13 +455,14 @@ sudo apt update
 
 ---
 
-# 13. `dpkg --audit`
+<a name="section-13"></a>
+## 13. `dpkg --audit`
 
 ```bash
 sudo dpkg --audit
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **설치 상태가 불완전하거나 주의가 필요한 Package 상태를 점검한다.**
 
@@ -467,7 +480,8 @@ dpkg Database 기준으로 이상 상태가 있는가?
 
 ---
 
-# 14. Package Cache 정리
+<a name="section-14"></a>
+## 14. Package Cache 정리
 
 APT Package Archive Cache는 보통:
 
@@ -477,7 +491,7 @@ APT Package Archive Cache는 보통:
 
 와 관련된다.
 
-## `apt clean`
+### `apt clean`
 
 ```bash
 sudo apt clean
@@ -491,7 +505,7 @@ dpkg Database 삭제 X
 다운로드 Cache 정리
 ```
 
-## `apt autoclean`
+### `apt autoclean`
 
 ```bash
 sudo apt autoclean
@@ -513,7 +527,8 @@ Cache 정리는 Dependency/Lock/Repository 문제의 만능 해결책이 아니�
 
 ---
 
-# 15. 오류 문구별 1차 분류
+<a name="section-15"></a>
+## 15. 오류 문구별 1차 분류
 
 | 오류 문구 | 우선 의심 영역 |
 |---|---|
@@ -530,7 +545,8 @@ Cache 정리는 Dependency/Lock/Repository 문제의 만능 해결책이 아니�
 
 ---
 
-# 16. Troubleshooting Level 1 — 증상과 상태 확인
+<a name="section-16"></a>
+## 16. Troubleshooting Level 1 — 증상과 상태 확인
 
 기본 확인:
 
@@ -557,15 +573,16 @@ sudo apt update
 
 ---
 
-# 17. Troubleshooting Level 2 — 원인별 최소 조치
+<a name="section-17"></a>
+## 17. Troubleshooting Level 2 — 원인별 최소 조치
 
-## configure 중단
+### configure 중단
 
 ```bash
 sudo dpkg --configure -a
 ```
 
-## Broken Dependency
+### Broken Dependency
 
 ```bash
 sudo apt --fix-broken install
@@ -577,7 +594,7 @@ sudo apt --fix-broken install
 sudo apt --fix-broken install --dry-run
 ```
 
-## Lock
+### Lock
 
 ```text
 Process 확인
@@ -586,7 +603,7 @@ Process 확인
 → 원인 확인 후 조치
 ```
 
-## Repository
+### Repository
 
 ```text
 apt update 출력 확인
@@ -599,7 +616,8 @@ apt update 출력 확인
 
 ---
 
-# 18. Troubleshooting Level 3 — 재검증
+<a name="section-18"></a>
+## 18. Troubleshooting Level 3 — 재검증
 
 조치 후:
 
@@ -619,7 +637,7 @@ sudo apt install PACKAGE
 
 ---
 
-# 19. Troubleshooting Level 4 — 실제 기능 검증
+## 19. Troubleshooting Level 4 — 실제 기능 검증
 
 CLI Package:
 
@@ -648,7 +666,7 @@ Application 기능
 
 ---
 
-# 20. 전체 복구 흐름
+## 20. 전체 복구 흐름
 
 ```text
 증상
@@ -698,7 +716,7 @@ systemctl / journal / Port / Application
 
 ---
 
-# 21. 재부팅부터 하지 않는 이유
+## 21. 재부팅부터 하지 않는 이유
 
 다음 문제는 재부팅만으로 해결되지 않을 수 있다.
 
@@ -714,7 +732,7 @@ Package Candidate 없음
 
 ---
 
-# 22. 이번 실습은 일부러 시스템을 깨지 않는다
+## 22. 이번 실습은 일부러 시스템을 깨지 않는다
 
 학습을 위해 다음 행동은 하지 않는다.
 
@@ -730,7 +748,7 @@ Package Database 직접 수정
 
 ---
 
-# 23. 안전한 관찰 실습
+## 23. 안전한 관찰 실습
 
 ```bash
 sudo dpkg --audit
@@ -756,7 +774,7 @@ APT Cache 크기
 
 ---
 
-# 24. 명령어 빠른 복습
+## 24. 명령어 빠른 복습
 
 | 명령 | 목적 |
 |---|---|
@@ -772,7 +790,7 @@ APT Cache 크기
 
 ---
 
-# 25. ⚠️ 절대 습관화하면 안 되는 패턴
+## 25. ⚠️ 절대 습관화하면 안 되는 패턴
 
 ```text
 apt 오류
@@ -806,7 +824,7 @@ Error Message
 
 ---
 
-# 26. ✅ Day 7 전체 연결
+## 26. ✅ Day 7 전체 연결
 
 ```text
 Day 7-1
@@ -842,7 +860,7 @@ Repository 이해
 
 ---
 
-# 27. 🧠 복습 문제
+## 27. 🧠 복습 문제
 
 1. apt 오류처럼 보여도 실제 원인이 dpkg 단계일 수 있는 이유는?
 2. Broken Dependency란 무엇인가?
@@ -863,7 +881,7 @@ Repository 이해
 
 ---
 
-## Day 7 완료
+### Day 7 완료
 
 **Package 관리 파트 완료.**
 

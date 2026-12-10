@@ -23,29 +23,30 @@
 
 ## 📚 목차
 
-1. Package 업데이트 전체 흐름
-2. 업데이트 가능한 Package 확인
-3. Installed / Candidate
-4. Version 문자열 구조
-5. `apt upgrade`
-6. `apt full-upgrade`
-7. `upgrade` vs `full-upgrade`
-8. `--dry-run`
-9. 특정 Package만 업그레이드
-10. hold / unhold
-11. 특정 Version 설치
-12. Service Package 업데이트
-13. Kernel 업데이트와 Reboot
-14. Package 파일과 실행 중 Process
-15. 운영 서버 업데이트 절차
-16. Troubleshooting 시작점
-17. 실습
-18. 핵심 정리
-19. 복습 문제
+1. [Package 업데이트 전체 흐름](#section-1)
+2. [업데이트 가능한 Package 확인](#section-2)
+3. [Installed / Candidate](#section-3)
+4. [Version 문자열 구조](#section-4)
+5. [`apt upgrade`](#section-5)
+6. [`apt full-upgrade`](#section-6)
+7. [`upgrade` vs `full-upgrade`](#section-7)
+8. [`--dry-run`](#section-8)
+9. [특정 Package만 업그레이드](#section-9)
+10. [hold / unhold](#section-10)
+11. [특정 Version 설치](#section-11)
+12. [Service Package 업데이트](#section-12)
+13. [Kernel 업데이트와 Reboot](#section-13)
+14. [Package 파일과 실행 중 Process](#section-14)
+15. [운영 서버 업데이트 절차](#section-15)
+16. [Troubleshooting 시작점](#section-16)
+17. [실습](#section-17)
+18. [핵심 정리](#section-18)
+19. [복습 문제](#section-19)
 
 ---
 
-# 1. Package 업데이트 전체 흐름
+<a name="section-1"></a>
+## 1. Package 업데이트 전체 흐름
 
 업데이트는 다음 구조로 이해하면 된다.
 
@@ -77,13 +78,14 @@ Service / Process / Log / 기능 검증
 
 ---
 
-# 2. 업데이트 가능한 Package 확인
+<a name="section-2"></a>
+## 2. 업데이트 가능한 Package 확인
 
 ```bash
 apt list --upgradable
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **현재 설치된 Package 중 더 높은 Candidate Version이 존재하는 Package 목록을 보여준다.**
 
@@ -97,7 +99,7 @@ Candidate Version
 
 인 경우 업그레이드 대상이 될 수 있다.
 
-### 왜 먼저 확인하는가?
+#### 왜 먼저 확인하는가?
 
 운영 서버에서 바로 `apt upgrade`를 실행하면 변경되는 Package가 많을 수 있다.
 
@@ -114,7 +116,8 @@ Kernel이 포함되는가?
 
 ---
 
-# 3. `apt policy PACKAGE`
+<a name="section-3"></a>
+## 3. `apt policy PACKAGE`
 
 예:
 
@@ -157,7 +160,8 @@ Candidate: 1.1
 
 ---
 
-# 4. Debian/Ubuntu Version 문자열
+<a name="section-4"></a>
+## 4. Debian/Ubuntu Version 문자열
 
 Linux Package Version은 단순히 `1.2.3`만 있는 것이 아니다.
 
@@ -182,9 +186,9 @@ Linux Package Version은 단순히 `1.2.3`만 있는 것이 아니다.
 
 ---
 
-## Epoch
+### Epoch
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **기존 Version 체계만으로 순서를 올바르게 비교하기 어려울 때 우선순위를 보정하기 위한 값이다.**
 
@@ -207,7 +211,7 @@ Epoch
 
 ---
 
-## Upstream Version
+### Upstream Version
 
 원래 소프트웨어 프로젝트에서 사용하는 Version이다.
 
@@ -219,7 +223,7 @@ Epoch
 
 ---
 
-## Debian/Ubuntu Revision
+### Debian/Ubuntu Revision
 
 Debian/Ubuntu가 해당 소프트웨어를 Package로 만들면서 적용한 수정/배포 Revision을 나타내는 부분이다.
 
@@ -229,13 +233,14 @@ Debian/Ubuntu가 해당 소프트웨어를 Package로 만들면서 적용한 수
 
 ---
 
-# 5. `apt upgrade`
+<a name="section-5"></a>
+## 5. `apt upgrade`
 
 ```bash
 sudo apt upgrade
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **설치된 Package를 가능한 새 Version으로 업그레이드하되, 기존 Package 제거가 필요한 변경은 수행하지 않는 방향으로 처리한다.**
 
@@ -264,13 +269,14 @@ kept back
 
 ---
 
-# 6. `apt full-upgrade`
+<a name="section-6"></a>
+## 6. `apt full-upgrade`
 
 ```bash
 sudo apt full-upgrade
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **전체 Dependency 관계를 해결하기 위해 필요하면 새 Package 설치뿐 아니라 기존 Package 제거까지 허용하는 업그레이드 방식이다.**
 
@@ -288,7 +294,8 @@ sudo apt full-upgrade
 
 ---
 
-# 7. `upgrade` vs `full-upgrade`
+<a name="section-7"></a>
+## 7. `upgrade` vs `full-upgrade`
 
 | 항목 | `apt upgrade` | `apt full-upgrade` |
 |---|---|---|
@@ -312,7 +319,8 @@ full-upgrade
 
 ---
 
-# 8. `--dry-run`
+<a name="section-8"></a>
+## 8. `--dry-run`
 
 실제 변경 전에 예정 작업을 확인할 수 있다.
 
@@ -324,7 +332,7 @@ sudo apt upgrade --dry-run
 sudo apt full-upgrade --dry-run
 ```
 
-## 한 줄 정의
+### 한 줄 정의
 
 **실제 Package 변경은 하지 않고, 수행 예정 작업을 계산해 보여준다.**
 
@@ -348,7 +356,8 @@ REMOVED
 
 ---
 
-# 9. 특정 Package만 업그레이드
+<a name="section-9"></a>
+## 9. 특정 Package만 업그레이드
 
 예:
 
@@ -356,7 +365,7 @@ REMOVED
 sudo apt install --only-upgrade openssh-client
 ```
 
-## 의미
+### 의미
 
 ```text
 apt install
@@ -379,9 +388,10 @@ apt policy openssh-client
 
 ---
 
-# 10. Package hold
+<a name="section-10"></a>
+## 10. Package hold
 
-## 한 줄 정의
+### 한 줄 정의
 
 **hold는 특정 Package를 일반적인 자동 업그레이드 대상에서 고정해 현재 Version을 유지하도록 하는 상태다.**
 
@@ -405,7 +415,7 @@ sudo apt-mark unhold tree
 
 ---
 
-## 왜 hold가 필요한가?
+### 왜 hold가 필요한가?
 
 운영 환경에서는 최신 Version이 항상 즉시 적용 가능한 것은 아니다.
 
@@ -437,7 +447,7 @@ unhold
 
 ---
 
-## hold 흐름
+### hold 흐름
 
 ```text
 apt-mark hold PACKAGE
@@ -459,7 +469,8 @@ hold 해제
 
 ---
 
-# 11. 특정 Version 지정 설치
+<a name="section-11"></a>
+## 11. 특정 Version 지정 설치
 
 형식:
 
@@ -499,7 +510,8 @@ apt install PACKAGE=VERSION
 
 ---
 
-# 12. `apt`와 `apt-get`
+<a name="section-12"></a>
+## 12. `apt`와 `apt-get`
 
 둘 다 APT 계열 Package 관리 도구다.
 
@@ -518,7 +530,8 @@ apt-get
 
 ---
 
-# 13. Service Package 업데이트
+<a name="section-13"></a>
+## 13. Service Package 업데이트
 
 예:
 
@@ -567,7 +580,8 @@ Service 정상 동작 보장
 
 ---
 
-# 14. Kernel Package 업데이트
+<a name="section-14"></a>
+## 14. Kernel Package 업데이트
 
 Kernel도 Package로 관리된다.
 
@@ -598,7 +612,8 @@ Kernel Package가 새로 설치되더라도:
 
 ---
 
-# 15. Reboot 필요 여부
+<a name="section-15"></a>
+## 15. Reboot 필요 여부
 
 Ubuntu에서는 업데이트 결과에 따라 다음 파일이 생성될 수 있다.
 
@@ -629,7 +644,8 @@ cat
 
 ---
 
-# 16. Package 파일과 실행 중 Process의 관계
+<a name="section-16"></a>
+## 16. Package 파일과 실행 중 Process의 관계
 
 이 부분은 Day 5 Process와 연결된다.
 
@@ -666,7 +682,8 @@ Day 5, Day 6, Day 7이 여기서 연결된다.
 
 ---
 
-# 17. 업데이트 출력에서 확인할 문구
+<a name="section-17"></a>
+## 17. 업데이트 출력에서 확인할 문구
 
 APT 출력에서는 다음 부분을 주의해서 본다.
 
@@ -697,7 +714,8 @@ upgraded
 
 ---
 
-# 18. 💼 운영 서버 업데이트 절차
+<a name="section-18"></a>
+## 18. 💼 운영 서버 업데이트 절차
 
 권장 흐름:
 
@@ -725,7 +743,8 @@ upgraded
 
 ---
 
-# 19. 🔧 Troubleshooting 시작점
+<a name="section-19"></a>
+## 19. 🔧 Troubleshooting 시작점
 
 Package가 예상대로 업데이트되지 않는다면 다음 가설을 세운다.
 
@@ -753,33 +772,33 @@ Day 7-5에서 broken package, dpkg lock, interrupted configuration 등을 더 �
 
 ---
 
-# 20. 🧪 Day 7-4 실습
+## 20. 🧪 Day 7-4 실습
 
-## 1) 업데이트 가능 Package 확인
+### 1) 업데이트 가능 Package 확인
 
 ```bash
 apt list --upgradable
 ```
 
-## 2) hold Package 확인
+### 2) hold Package 확인
 
 ```bash
 apt-mark showhold
 ```
 
-## 3) 특정 Package의 Version 상태 확인
+### 3) 특정 Package의 Version 상태 확인
 
 ```bash
 apt policy openssh-client
 ```
 
-## 4) upgrade 미리보기
+### 4) upgrade 미리보기
 
 ```bash
 sudo apt upgrade --dry-run
 ```
 
-## 5) full-upgrade 미리보기
+### 5) full-upgrade 미리보기
 
 ```bash
 sudo apt full-upgrade --dry-run
@@ -798,7 +817,7 @@ REMOVED
 
 ---
 
-# 21. hold / unhold 실습
+## 21. hold / unhold 실습
 
 실습용 Package인 `tree`가 설치되어 있다면:
 
@@ -836,7 +855,7 @@ unhold 적용
 
 ---
 
-# 22. 명령어 빠른 복습
+## 22. 명령어 빠른 복습
 
 | 명령 | 핵심 목적 |
 |---|---|
@@ -854,9 +873,9 @@ unhold 적용
 
 ---
 
-# 23. ⚠️ 헷갈리기 쉬운 부분
+## 23. ⚠️ 헷갈리기 쉬운 부분
 
-## `apt update` vs `apt upgrade`
+### `apt update` vs `apt upgrade`
 
 ```text
 apt update
@@ -868,7 +887,7 @@ apt upgrade
 
 ---
 
-## Candidate가 높다고 즉시 업데이트해야 하는가?
+### Candidate가 높다고 즉시 업데이트해야 하는가?
 
 아니다.
 
@@ -887,7 +906,7 @@ Vendor 지원
 
 ---
 
-## `full-upgrade`가 더 좋은 명령인가?
+### `full-upgrade`가 더 좋은 명령인가?
 
 아니다.
 
@@ -903,7 +922,7 @@ full-upgrade
 
 ---
 
-## hold는 삭제인가?
+### hold는 삭제인가?
 
 아니다.
 
@@ -919,7 +938,7 @@ remove
 
 ---
 
-## Package 업데이트 후 Process도 자동으로 새 Version인가?
+### Package 업데이트 후 Process도 자동으로 새 Version인가?
 
 항상 그렇지 않다.
 
@@ -933,7 +952,7 @@ Service 특성에 따라 restart/reload 또는 reboot가 필요할 수 있다.
 
 ---
 
-# 24. ✅ 핵심 정리
+## 24. ✅ 핵심 정리
 
 ```text
 apt update
@@ -982,7 +1001,7 @@ Update Metadata
 
 ---
 
-# 25. 🧠 복습 문제
+## 25. 🧠 복습 문제
 
 1. `apt list --upgradable`은 어떤 Package를 보여주는가?
 2. Installed와 Candidate의 차이는 무엇인가?
@@ -1003,7 +1022,7 @@ Update Metadata
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 **Day 7-5 — Package 장애 복구와 Troubleshooting**
 

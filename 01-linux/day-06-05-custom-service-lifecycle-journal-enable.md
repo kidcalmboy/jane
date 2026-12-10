@@ -25,28 +25,28 @@
 
 ## 📚 목차
 
-1. 실습 목표와 구성
-2. 실행 Script 만들기
-3. Shebang과 무한 반복 구조
-4. 실행 권한 부여
-5. Service Unit 작성
-6. `Type=simple`
-7. `ExecStart=`
-8. `Restart=on-failure`
-9. `[Install]` / `WantedBy=`
-10. `daemon-reload`
-11. start / status / Process 검증
-12. journal 로그 확인
-13. stop과 종료 검증
-14. enable / disable
-15. symbolic link와 자동 시작
-16. `enable --now`
-17. 실습 중 파일명 실수에서 배운 점
-18. ⚠️ 헷갈리기 쉬운 부분
-19. 🔧 Troubleshooting 관점
-20. 💼 실무 포인트
-21. ✅ 핵심 정리
-22. 🧠 복습 문제
+1. [실습 목표와 구성](#section-1)
+2. [실행 Script 만들기](#section-2)
+3. [Shebang과 무한 반복 구조](#section-3)
+4. [실행 권한 부여](#section-4)
+5. [Service Unit 작성](#section-5)
+6. [`Type=simple`](#section-6)
+7. [`ExecStart=`](#section-7)
+8. [`Restart=on-failure`](#section-8)
+9. [`[Install]` / `WantedBy=`](#section-9)
+10. [`daemon-reload`](#section-10)
+11. [start / status / Process 검증](#section-11)
+12. [journal 로그 확인](#section-12)
+13. [stop과 종료 검증](#section-13)
+14. [enable / disable](#section-14)
+15. [symbolic link와 자동 시작](#section-15)
+16. [`enable --now`](#section-16)
+17. [실습 중 파일명 실수에서 배운 점](#section-17)
+18. [⚠️ 헷갈리기 쉬운 부분](#section-18)
+19. [🔧 Troubleshooting 관점](#section-19)
+20. [💼 실무 포인트](#section-20)
+21. [✅ 핵심 정리](#section-21)
+22. [🧠 복습 문제](#section-22)
 
 ## ⚡ 명령어 빠른 복습
 
@@ -74,7 +74,8 @@
 
 ---
 
-# 1. 실습 목표와 구성
+<a name="section-1"></a>
+## 1. 실습 목표와 구성
 
 실제 SSH 같은 중요 서비스를 수정하지 않고, 안전한 학습용 Service를 직접 만들었다.
 
@@ -110,7 +111,8 @@ journalctl
 
 ---
 
-# 2. 실행 Script 만들기
+<a name="section-2"></a>
+## 2. 실행 Script 만들기
 
 실습에서는 다음 경로를 사용했다.
 
@@ -132,7 +134,7 @@ do
 done
 ```
 
-## 왜 `/usr/local/bin`인가?
+### 왜 `/usr/local/bin`인가?
 
 일반적인 구분:
 
@@ -146,11 +148,12 @@ done
 
 ---
 
-# 3. Shebang과 Script 동작
+<a name="section-3"></a>
+## 3. Shebang과 Script 동작
 
-## `#!/bin/bash`
+### `#!/bin/bash`
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **Shebang은 Script 파일을 직접 실행할 때 어떤 Interpreter로 해석할지 지정하는 첫 줄이다.**
 
@@ -159,7 +162,7 @@ done
 /bin/bash → 사용할 interpreter
 ```
 
-## `while true`
+### `while true`
 
 ```bash
 while true
@@ -172,7 +175,7 @@ done
 
 이 실습에서는 Service Process가 종료되지 않고 계속 살아 있도록 사용했다.
 
-## `echo`
+### `echo`
 
 ```bash
 echo "hello from systemd"
@@ -182,7 +185,7 @@ stdout으로 메시지를 출력한다.
 
 systemd Service의 stdout은 기본 설정에서 journal로 연결될 수 있어 `journalctl`로 확인할 수 있다.
 
-## `sleep 10`
+### `sleep 10`
 
 10초 동안 대기한다.
 
@@ -198,7 +201,8 @@ echo
 
 ---
 
-# 4. 실행 권한 부여
+<a name="section-4"></a>
+## 4. 실행 권한 부여
 
 Script가 존재하는 것과 실행 가능한 것은 별개다.
 
@@ -218,7 +222,8 @@ ls -l /usr/local/bin/hello-system.sh
 
 ---
 
-# 5. Service Unit 작성
+<a name="section-5"></a>
+## 5. Service Unit 작성
 
 경로:
 
@@ -245,9 +250,10 @@ WantedBy=multi-user.target
 
 ---
 
-# 6. `Type=simple`
+<a name="section-6"></a>
+## 6. `Type=simple`
 
-### 한 줄 정의
+#### 한 줄 정의
 
 **`Type=simple`은 `ExecStart=`로 실행한 Process를 Service의 Main Process로 간주하는 기본적인 실행 방식이다.**
 
@@ -265,7 +271,8 @@ Main Process로 추적
 
 ---
 
-# 7. `ExecStart=`
+<a name="section-7"></a>
+## 7. `ExecStart=`
 
 ```ini
 ExecStart=/usr/local/bin/hello-system.sh
@@ -283,7 +290,7 @@ ExecStart 확인
 /usr/local/bin/hello-system.sh 실행
 ```
 
-## 파일명 실수에서 확인한 핵심
+### 파일명 실수에서 확인한 핵심
 
 Service 이름:
 
@@ -311,7 +318,8 @@ ExecStart에 적힌 경로
 
 ---
 
-# 8. `Restart=on-failure`
+<a name="section-8"></a>
+## 8. `Restart=on-failure`
 
 ```ini
 Restart=on-failure
@@ -329,7 +337,8 @@ sudo systemctl stop hello-systemd
 
 ---
 
-# 9. `[Install]`과 `WantedBy=`
+<a name="section-9"></a>
+## 9. `[Install]`과 `WantedBy=`
 
 ```ini
 [Install]
@@ -348,7 +357,8 @@ multi-user.target가 원하는 Unit으로 연결
 
 ---
 
-# 10. `daemon-reload`
+<a name="section-10"></a>
+## 10. `daemon-reload`
 
 새 Unit 파일을 만든 뒤 실행:
 
@@ -372,7 +382,8 @@ Unit 정의 다시 읽기
 
 ---
 
-# 11. 🧪 start / status / Process 검증
+<a name="section-11"></a>
+## 11. 🧪 start / status / Process 검증
 
 실습에서 다음 전체 흐름을 직접 수행했다.
 
@@ -397,7 +408,8 @@ start 요청 성공 여부
 
 ---
 
-# 12. journal 로그 확인
+<a name="section-12"></a>
+## 12. journal 로그 확인
 
 최근 로그:
 
@@ -429,7 +441,8 @@ journalctl
 
 ---
 
-# 13. stop과 종료 검증
+<a name="section-13"></a>
+## 13. stop과 종료 검증
 
 ```bash
 sudo systemctl stop hello-systemd
@@ -449,7 +462,8 @@ Process 종료가 자동으로 검증된 것
 
 ---
 
-# 14. enable / disable
+<a name="section-14"></a>
+## 14. enable / disable
 
 자동 시작 설정:
 
@@ -485,7 +499,8 @@ active + disabled
 
 ---
 
-# 15. Symbolic Link와 자동 시작
+<a name="section-15"></a>
+## 15. Symbolic Link와 자동 시작
 
 `enable` 후 다음 경로를 관찰했다.
 
@@ -506,7 +521,8 @@ multi-user.target.wants/
 
 ---
 
-# 16. `enable --now`
+<a name="section-16"></a>
+## 16. `enable --now`
 
 ```bash
 sudo systemctl enable --now hello-systemd
@@ -531,7 +547,8 @@ systemctl is-active hello-systemd
 
 ---
 
-# 17. 실습 중 파일명 실수에서 배운 점
+<a name="section-17"></a>
+## 17. 실습 중 파일명 실수에서 배운 점
 
 처음 계획:
 
@@ -555,7 +572,7 @@ ExecStart=/usr/local/bin/hello-system.sh
 
 만 실제 경로와 일치하도록 만들면 된다.
 
-### 운영 관점
+#### 운영 관점
 
 이런 작은 차이는 실제 장애에서도 자주 발생할 수 있다.
 
@@ -575,41 +592,43 @@ ls -l /actual/path/program
 
 ---
 
-# 18. ⚠️ 헷갈리기 쉬운 부분
+<a name="section-18"></a>
+## 18. ⚠️ 헷갈리기 쉬운 부분
 
-## Script 파일 이름과 Service 이름
+### Script 파일 이름과 Service 이름
 
 > ⚠️ 둘은 같은 이름일 필요가 없다. `ExecStart=`가 올바른 실행 파일을 가리키는지가 핵심이다.
 
-## 파일 존재와 실행 가능 여부
+### 파일 존재와 실행 가능 여부
 
 > ⚠️ Script가 존재해도 execute permission이 없으면 직접 실행 단계에서 문제가 날 수 있다.
 
-## `daemon-reload`와 `start`
+### `daemon-reload`와 `start`
 
 ```text
 daemon-reload → Unit 정의 다시 읽기
 start         → Service 실행
 ```
 
-## `start`와 `enable`
+### `start`와 `enable`
 
 ```text
 start  → 지금 실행
 enable → 자동 활성화 설정
 ```
 
-## `Restart=on-failure`와 `systemctl stop`
+### `Restart=on-failure`와 `systemctl stop`
 
 > ⚠️ 자동 재시작 정책이 있다고 해서 관리자의 정상적인 stop 요청까지 무조건 다시 실행되는 것은 아니다.
 
-## journal 로그
+### journal 로그
 
 > ⚠️ `echo` 결과가 Terminal 화면에 직접 보여야만 로그가 남는 것은 아니다. systemd가 Service stdout을 수집해 journal에서 조회할 수 있다.
 
 ---
 
-# 19. 🔧 Troubleshooting 관점
+<a name="section-19"></a>
+## 19. 🔧 Troubleshooting 관점
 
 Service가 시작되지 않는다면 다음 흐름으로 접근한다.
 
@@ -653,7 +672,8 @@ ExecStart가 실제 경로와 일치하는가?
 
 ---
 
-# 20. 💼 실무 포인트
+<a name="section-20"></a>
+## 20. 💼 실무 포인트
 
 직접 만든 Service를 운영할 때 다음 순서를 습관화한다.
 
@@ -684,7 +704,8 @@ start/stop
 
 ---
 
-# 21. ✅ 핵심 정리
+<a name="section-21"></a>
+## 21. ✅ 핵심 정리
 
 ```text
 /usr/local/bin/hello-system.sh
@@ -739,7 +760,8 @@ Script 작성
 
 ---
 
-# 22. 🧠 복습 문제
+<a name="section-22"></a>
+## 22. 🧠 복습 문제
 
 1. `/usr/local/bin`과 `/usr/bin`은 운영 관점에서 어떻게 구분할 수 있는가?
 2. Shebang은 무엇이며 `#!/bin/bash`는 무슨 뜻인가?
@@ -761,7 +783,7 @@ Script 작성
 
 ---
 
-## 다음 학습
+### 다음 학습
 
 다음은 이 연습용 Service를 이용해 **일부러 장애를 만들어 Troubleshooting**한다.
 
