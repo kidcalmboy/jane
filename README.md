@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | CS·인프라 기초 | [00-foundations](00-foundations/) | 자료 추가 예정 |
 | Linux·시스템 운영 | [01-linux](01-linux/) | 환경 구축, CLI, 권한, 프로세스, systemd, 패키지 |
-| 네트워크 | [02-network](02-network/) | 프로토콜, OSI, TCP/IP 계층, IPv4, 서브넷, 라우팅, Ethernet, ARP, L2 스위치, VLAN ([6.8 학습 노트](02-network/03-Ethernet과-ARP-L2스위치-VLAN.md), 완료 보고·실습 상태 구분) |
+| 네트워크 | [02-network](02-network/) | [계층·링크·캡슐화](02-network/01-프로토콜과-계층-구조.md), [IP·서브넷·라우팅](02-network/02-IP와-서브넷-라우팅.md), [Ethernet·ARP·VLAN](02-network/03-Ethernet과-ARP-L2스위치-VLAN.md) — 개념·동작·예제 정리, 6.8 완료 보고·실습 상태 구분 |
 | 데이터베이스 | [03-database](03-database/) | 자료 추가 예정 |
 | 웹 인프라 | [04-web-infrastructure](04-web-infrastructure/) | 자료 추가 예정 |
 | 컨테이너 | [05-container](05-container/) | 자료 추가 예정 |
