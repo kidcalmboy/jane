@@ -14,6 +14,8 @@
 
 - [Packet Tracer로 ARP·ICMP·Ethernet 확인](04-Packet-Tracer-ARP-ICMP-실습.md) — 같은 서브넷의 ping, ARP 캐시, 스위치 MAC 주소 테이블, Simulation PDU를 확인했다.
 
+- [Packet Tracer로 두 서브넷 연결](05-Packet-Tracer-서브넷-라우팅-실습.md) — 기본 게이트웨이 설정, 서브넷 간 Ping 왕복, 라우터 통과 전후의 MAC·IPv4를 비교했다.
+
 ## 헷갈리는 개념 바로 찾기
 
 | 궁금한 내용 | 설명 위치 |
@@ -42,6 +44,6 @@
 
 2026-12-17 기준 『그림으로 공부하는 IT 인프라 구조 개정판』 6장(6.1~6.9) 학습 완료를 사용자 보고로 기록했다. [제이펍 공개 차례](https://fliphtml5.com/lqxyn/jtho/)에서 6.9의 범위를 확인했다.
 
-01의 입문 답안 확인 이력이 있다. Packet Tracer에서 같은 서브넷의 ARP·ICMP·L2 중계 실습을 완료했다. 02·03의 독립 계산, 실장비 패킷 캡처, VLAN 설정 실습 결과는 미확인이다.
+01의 입문 답안 확인 이력이 있다. Packet Tracer에서 같은 서브넷의 ARP·ICMP·L2 중계 실습과 서로 다른 두 서브넷 간 라우팅 실습을 완료했다. 02·03의 독립 계산, 실장비 패킷 캡처, VLAN 설정 실습 결과는 미확인이다.
 
 [홈](../README.md)
