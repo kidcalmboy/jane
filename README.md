@@ -3,7 +3,7 @@
 > 보안·인프라 솔루션 엔지니어를 목표로 컴퓨터공학 전공 지식과 시스템 운영 기술을 학습하고, 실제 개인 실습 환경에서 검증한 결과를 정리하는 기술 학습 저장소입니다.
 
 **핵심 역량:** Linux · Network · Database · Security · Cloud · Python Automation  
-**실습 환경:** Windows / VirtualBox / Ubuntu Server
+**실습 환경:** Windows / VirtualBox / Ubuntu Server / Cisco Packet Tracer
 
 [Python 학습](https://github.com/kidcalmboy/python) · [영어 학습 (TOEIC)](https://github.com/kidcalmboy/TOEIC) · [문서 작성 기준](docs/README.md)
 
@@ -27,6 +27,7 @@
 | 구분 | 자료 | 내용 |
 | --- | --- | --- |
 | 환경 구축 | [Ubuntu Server와 SSH](01-linux/day-00-ubuntu-server-virtualbox-network-ssh.md) | 가상 서버, NAT, SSH 접속 학습 기록 |
+| 네트워크 | [Packet Tracer ARP·ICMP 실습](02-network/04-Packet-Tracer-ARP-ICMP-실습.md) | 두 PC의 ping, ARP 캐시와 MAC 테이블 비교, Simulation PDU 확인 |
 | 장애 대응 | [systemd 자동 복구 실습](10-troubleshooting/INC-001-systemd-restart/) | 기존 실습의 실패 감지·재시작·PID/로그 확인 |
 | 통합 프로젝트 | [프로젝트 목록](11-projects/) | 구축·운영·보안 솔루션 검증 결과를 완료 후 등록 |
 
